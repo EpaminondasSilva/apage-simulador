@@ -2,1663 +2,960 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Simulador Automatizador PAGE (SENAI-SP) | Prof. Epaminondas Aparecido da Silva</title>
-  <meta name="author" content="Prof. Epaminondas Aparecido da Silva" />
-  <meta name="description" content="Simulador interativo 100% offline para apresentação do Automatizador de Critérios no PAGE (SENAI-SP) no padrão visual do Prof. Epaminondas Aparecido da Silva." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APAGE – Simulador Interativo Completo da Jornada de Uso</title>
   <style>
-/* ==========================================================================
-   SENAI TECHNICAL PRESENTATION — SIMULADOR AUTOMATIZADOR PAGE
-   Autor: Prof. Epaminondas Aparecido da Silva
-   100% Offline | 4 Modes (Auto, 16:9 Projector, Smartphone, Doc A4/PDF)
-   ========================================================================== */
-
-:root {
-  --senai-blue: #00468B;
-  --senai-dark: #002855;
-  --senai-deeper: #071933;
-  --senai-orange: #F26522;
-  --senai-orange-hover: #D95314;
-  --senai-cyan: #00A8E8;
-  --bg-page: #0B1526;
-  --bg-slide: #F5F7FB;
-  --bg-card: #FFFFFF;
-  --text-main: #142238;
-  --text-muted: #4A5B74;
-  --border-soft: #D7E0EE;
-
-  /* Levels Semantic Palette */
-  --lvl-1: #DC2626;
-  --lvl-1-bg: #FEF2F2;
-  --lvl-2: #D97706;
-  --lvl-2-bg: #FFFBEB;
-  --lvl-3: #0284C7;
-  --lvl-3-bg: #F0F9FF;
-  --lvl-4: #15803D;
-  --lvl-4-bg: #F0FDF4;
-
-  --text-scale: 1;
-  --topbar-h: 52px;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
-  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: radial-gradient(circle at center, #13284A 0%, #091324 100%);
-  color: var(--text-main);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ==================== TOP CONTROL BAR ==================== */
-#topbar {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: var(--topbar-h);
-  background: linear-gradient(90deg, var(--senai-deeper) 0%, var(--senai-dark) 60%, var(--senai-blue) 100%);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  gap: 10px;
-  z-index: 1000;
-  border-bottom: 2px solid var(--senai-orange);
-  box-shadow: 0 3px 12px rgba(0,0,0,0.35);
-  user-select: none;
-}
-
-.tb-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.senai-pill {
-  background: var(--senai-orange);
-  color: #fff;
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: 1px;
-  padding: 4px 10px;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-
-.tb-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0.96;
-}
-
-.tb-group {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: nowrap;
-}
-
-.tb-divider {
-  width: 1px;
-  height: 24px;
-  background: rgba(255,255,255,0.22);
-  margin: 0 4px;
-}
-
-.tb-btn {
-  background: rgba(255,255,255,0.12);
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.22);
-  border-radius: 6px;
-  padding: 5px 9px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, transform 0.1s;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.tb-btn:hover { background: rgba(255,255,255,0.24); }
-.tb-btn:active { transform: scale(0.96); }
-.tb-btn.active {
-  background: var(--senai-orange);
-  border-color: #FF8C52;
-  color: #fff;
-  box-shadow: 0 0 0 2px rgba(242,101,34,0.35);
-}
-.tb-btn.primary {
-  background: var(--senai-orange);
-  border-color: #FF8C52;
-}
-.tb-btn.primary:hover { background: var(--senai-orange-hover); }
-
-/* ==================== MAIN STAGE ==================== */
-#stage-wrap {
-  margin-top: var(--topbar-h);
-  padding: 18px 18px 28px;
-  display: flex;
-  justify-content: center;
-}
-
-#sim-sheet {
-  width: 100%;
-  max-width: 1340px;
-  background: var(--bg-slide);
-  border-radius: 10px;
-  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.12);
-  font-size: calc(13.5px * var(--text-scale));
-}
-
-body.mode-projector #sim-sheet { max-width: 1280px; }
-body.mode-smartphone { background: var(--bg-slide); }
-body.mode-smartphone #topbar { flex-wrap: wrap; height: auto; padding: 6px 8px; }
-body.mode-smartphone .tb-title, body.mode-smartphone .tb-hide-sm { display: none; }
-body.mode-smartphone #stage-wrap { margin-top: 86px; padding: 8px; }
-body.mode-smartphone #sim-sheet { border-radius: 8px; box-shadow: none; }
-body.mode-smartphone .stepper-grid,
-body.mode-smartphone .workspace-grid,
-body.mode-smartphone .page-body-grid,
-body.mode-smartphone .levels-grid {
-  grid-template-columns: 1fr !important;
-}
-body.mode-doc { background: #E5EAF2; }
-body.mode-doc #sim-sheet { max-width: 960px; box-shadow: 0 8px 24px rgba(0,40,85,0.12); }
-
-/* ==================== HEADER BANNER INSIDE SHEET ==================== */
-.sheet-header {
-  background: linear-gradient(135deg, var(--senai-deeper) 0%, var(--senai-dark) 55%, var(--senai-blue) 100%);
-  color: #fff;
-  padding: 16px 24px;
-  border-bottom: 3px solid var(--senai-orange);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.sheet-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  color: #BAE6FD;
-  margin-bottom: 4px;
-}
-
-.eyebrow-badge {
-  background: var(--senai-orange);
-  color: #fff;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  text-transform: uppercase;
-}
-
-.sheet-header h1 {
-  margin: 0;
-  font-size: calc(19px * var(--text-scale));
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.sheet-header p {
-  margin: 4px 0 0;
-  font-size: calc(12.5px * var(--text-scale));
-  color: rgba(255,255,255,0.85);
-}
-
-.sheet-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* ==================== CONTENT CONTAINER ==================== */
-.sheet-content {
-  padding: 16px 20px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* ==================== STEPPER ==================== */
-.stepper-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.step-card {
-  background: var(--bg-card);
-  border: 1.5px solid var(--border-soft);
-  border-radius: 10px;
-  padding: 10px 12px;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: inherit;
-}
-
-.step-card:hover {
-  border-color: var(--senai-blue);
-  transform: translateY(-1px);
-}
-
-.step-card.is-current {
-  border-color: var(--senai-orange);
-  box-shadow: 0 0 0 2px rgba(242,101,34,0.22);
-}
-
-.step-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 4px;
-}
-
-.step-num {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--senai-blue);
-  letter-spacing: 0.5px;
-}
-
-.step-badge {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #E8EEF7;
-  color: var(--text-muted);
-}
-
-.step-badge.done { background: var(--lvl-4); color: #fff; }
-.step-badge.now  { background: var(--senai-orange); color: #fff; }
-
-.step-title {
-  font-size: calc(13px * var(--text-scale));
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.step-desc {
-  font-size: calc(12px * var(--text-scale));
-  color: var(--text-muted);
-  margin-top: 2px;
-  line-height: 1.3;
-}
-
-/* ==================== MAIN WORKSPACE GRID ==================== */
-.workspace-grid {
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 14px;
-  align-items: start;
-}
-
-/* ==================== SIMULATED PAGE WINDOW ==================== */
-.page-window {
-  background: var(--bg-card);
-  border: 1.5px solid var(--border-soft);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0,40,85,0.08);
-}
-
-.browser-chrome {
-  background: var(--senai-deeper);
-  color: #fff;
-  padding: 8px 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.chrome-dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.dot.r { background: #EF4444; }
-.dot.y { background: #F59E0B; }
-.dot.g { background: #22C55E; }
-
-.url-bar {
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.18);
-  color: #E2E8F0;
-  font-family: Consolas, monospace;
-  font-size: 12px;
-  padding: 3px 10px;
-  border-radius: 6px;
-}
-
-.page-subheader {
-  padding: 12px 14px;
-  background: #F8FAFD;
-  border-bottom: 1.5px solid var(--border-soft);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.page-subheader h2 {
-  margin: 0;
-  font-size: calc(15px * var(--text-scale));
-  color: var(--senai-dark);
-}
-
-.page-subheader .sub {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.page-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  font-size: 12px;
-}
-
-.page-filters select {
-  padding: 5px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--border-soft);
-  background: #fff;
-  color: var(--text-main);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.page-body-grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  min-height: 410px;
-}
-
-.caps-sidebar {
-  background: #F1F5FA;
-  border-right: 1px solid var(--border-soft);
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.caps-heading {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--senai-blue);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 2px 4px;
-}
-
-.cap-item {
-  width: 100%;
-  text-align: left;
-  background: #fff;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 8px;
-  padding: 9px 10px;
-  cursor: pointer;
-  font-family: inherit;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.cap-item:hover { border-color: var(--senai-blue); }
-.cap-item.active {
-  border-color: var(--senai-blue);
-  box-shadow: 0 0 0 2px rgba(0,70,139,0.16);
-  background: #F7FAFF;
-}
-
-.cap-item-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-}
-
-.cap-type-tag {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--senai-blue);
-}
-
-.cap-count-pill {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: #E2E8F0;
-  color: var(--text-main);
-}
-
-.cap-count-pill.has-items {
-  background: var(--lvl-4);
-  color: #fff;
-}
-
-.cap-item-text {
-  font-size: calc(12px * var(--text-scale));
-  color: var(--text-main);
-  line-height: 1.35;
-}
-
-.page-main {
-  padding: 12px 14px;
-  background: #fff;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.cap-header-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1.5px solid var(--border-soft);
-}
-
-.cap-header-bar h3 {
-  margin: 2px 0 0;
-  font-size: calc(13.5px * var(--text-scale));
-  color: var(--senai-dark);
-  line-height: 1.35;
-}
-
-.btn-senai {
-  background: var(--senai-blue);
-  color: #fff;
-  border: none;
-  border-radius: 7px;
-  padding: 7px 12px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: opacity 0.15s, transform 0.1s;
-}
-.btn-senai:hover { opacity: 0.92; }
-.btn-orange { background: var(--senai-orange); }
-.btn-green  { background: var(--lvl-4); }
-.btn-amber  { background: var(--lvl-2); }
-.btn-red    { background: var(--lvl-1); }
-.btn-ghost  {
-  background: #EEF2F8;
-  color: var(--text-main);
-  border: 1px solid var(--border-soft);
-}
-
-@keyframes pulseRing {
-  0%   { box-shadow: 0 0 0 0 rgba(242,101,34,0.7); }
-  70%  { box-shadow: 0 0 0 9px rgba(242,101,34,0); }
-  100% { box-shadow: 0 0 0 0 rgba(242,101,34,0); }
-}
-
-.sim-highlight {
-  animation: pulseRing 1.1s ease-out infinite;
-  outline: 2px solid var(--senai-orange);
-  outline-offset: 2px;
-}
-
-/* ==================== FORM MODAL BOX ==================== */
-.form-box {
-  background: #F8FAFD;
-  border: 2px solid var(--senai-blue);
-  border-radius: 10px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.form-box.hidden, .hidden { display: none !important; }
-
-.form-box-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--senai-blue);
-}
-
-.form-field label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 3px;
-}
-
-.form-field textarea {
-  width: 100%;
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--border-soft);
-  background: #fff;
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 12px;
-  resize: none;
-}
-
-.levels-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-/* ==================== SAVED CRITERION CARD ==================== */
-.crit-card {
-  border: 1.5px solid var(--border-soft);
-  border-radius: 9px;
-  padding: 10px;
-  background: #FAFBFD;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.crit-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.crit-card-title {
-  font-size: calc(12.5px * var(--text-scale));
-  font-weight: 700;
-  color: var(--senai-dark);
-}
-
-.tag-origin {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.tag-origin.pre { background: #E2E8F0; color: var(--text-muted); }
-.tag-origin.bot { background: var(--lvl-4); color: #fff; }
-
-.lvl-box {
-  padding: 6px 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  line-height: 1.35;
-  border-left: 3px solid transparent;
-}
-.lvl-box.l1 { background: var(--lvl-1-bg); border-left-color: var(--lvl-1); }
-.lvl-box.l2 { background: var(--lvl-2-bg); border-left-color: var(--lvl-2); }
-.lvl-box.l3 { background: var(--lvl-3-bg); border-left-color: var(--lvl-3); }
-.lvl-box.l4 { background: var(--lvl-4-bg); border-left-color: var(--lvl-4); }
-
-.empty-state {
-  border: 1.5px dashed var(--border-soft);
-  border-radius: 9px;
-  padding: 26px 14px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 12.5px;
-  background: #FAFBFD;
-}
-
-/* ==================== SIMULATED DEVTOOLS CONSOLE ==================== */
-.sim-console {
-  background: var(--senai-deeper);
-  color: #E2E8F0;
-  border-top: 2px solid var(--senai-orange);
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.sim-console-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-family: Consolas, monospace;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.sim-console pre {
-  margin: 0;
-  background: #040D1A;
-  border: 1px solid #1E3A5F;
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-family: Consolas, monospace;
-  font-size: 12px;
-  color: #93C5FD;
-  overflow-x: auto;
-  white-space: pre-wrap;
-}
-
-/* ==================== AUTOMATOR PANEL (SENAI DARK NAVY) ==================== */
-.auto-placeholder {
-  background: var(--bg-card);
-  border: 2px dashed var(--border-soft);
-  border-radius: 10px;
-  padding: 28px 18px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.auto-panel {
-  background: linear-gradient(180deg, var(--senai-deeper) 0%, #0D1F3C 100%);
-  color: #F8FAFC;
-  border: 2px solid var(--senai-orange);
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 14px 32px rgba(7,25,51,0.35);
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.auto-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255,255,255,0.16);
-}
-
-.auto-head-title {
-  font-size: 14px;
-  font-weight: 800;
-  color: #fff;
-}
-
-.auto-head-sub {
-  font-size: 11.5px;
-  color: #93C5FD;
-}
-
-.status-pill {
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.15);
-  color: #fff;
-}
-
-.auto-panel select {
-  width: 100%;
-  padding: 7px 8px;
-  border-radius: 6px;
-  background: #102A4C;
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.22);
-  font-size: 12px;
-}
-
-.auto-opts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 7px;
-  font-size: 12px;
-  color: #E2E8F0;
-}
-
-.auto-opts label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.auto-btns {
-  display: flex;
-  gap: 6px;
-}
-
-.auto-btns button { flex: 1; }
-.auto-btns button:disabled { opacity: 0.45; cursor: not-allowed; }
-
-.prog-track {
-  width: 100%;
-  height: 9px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.14);
-  overflow: hidden;
-}
-
-.prog-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--senai-orange), var(--senai-cyan));
-  transition: width 0.25s ease;
-}
-
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  text-align: center;
-}
-
-.stat-card {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 8px;
-  padding: 6px;
-}
-
-.stat-val {
-  font-size: 16px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-lbl {
-  font-size: 11px;
-  color: #CBD5E1;
-}
-
-.auto-log {
-  height: 165px;
-  overflow-y: auto;
-  background: #040D1A;
-  border: 1px solid rgba(255,255,255,0.16);
-  border-radius: 7px;
-  padding: 8px;
-  font-family: Consolas, monospace;
-  font-size: 11.5px;
-  line-height: 1.45;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-/* ==================== FOOTER ==================== */
-.sheet-footer {
-  background: #EAF0F8;
-  border-top: 1px solid var(--border-soft);
-  padding: 9px 20px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.sheet-footer strong { color: var(--senai-dark); }
-
-@media (max-width: 1080px) {
-  .workspace-grid { grid-template-columns: 1fr; }
-  .stepper-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 720px) {
-  .stepper-grid, .page-body-grid, .levels-grid { grid-template-columns: 1fr; }
-}
+    :root {
+      --navy: #002855;
+      --navy-2: #003e7e;
+      --accent: #f26522;
+      --accent-dark: #d95212;
+      --red: #e53935;
+      --green: #2e7d32;
+      --blue-soft: #eaf2fb;
+      --bg: #f2f5fa;
+      --card: #ffffff;
+      --border: #d8e2ee;
+      --text: #142238;
+      --muted: #5a6d82;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, #001a38 100%);
+      color: #fff;
+      padding: 14px 24px;
+      border-bottom: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(0,20,50,.22);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-circle {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--red); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 3px rgba(255,255,255,.18);
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: .2px; }
+    .brand p { margin: 0; font-size: 12px; color: #c7d9ee; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid transparent; border-radius: 8px;
+      padding: 8px 14px; font-weight: 600; font-size: 13px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all .15s ease; text-decoration: none;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-2); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover { background: #c62828; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #1b5e20; }
+    .btn-outline { background: #fff; color: var(--navy); border-color: #b7c8db; }
+    .btn-outline:hover { background: #eef4fb; }
+    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.22); }
+    .btn-ghost:hover { background: rgba(255,255,255,.24); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* Stepper */
+    .container { max-width: 1320px; margin: 20px auto 56px; padding: 0 20px; }
+    .stepper {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+      margin-bottom: 18px;
+    }
+    .step-pill {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; cursor: pointer; text-align: left;
+      transition: all .15s ease; display: flex; flex-direction: column; gap: 2px;
+    }
+    .step-pill:hover { border-color: var(--navy-2); background: #f8fbff; }
+    .step-pill.active {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(0,40,85,.2);
+    }
+    .step-pill.done { border-left: 4px solid var(--green); }
+    .step-pill .s-num { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: .75; }
+    .step-pill .s-lbl { font-size: 12.5px; font-weight: 700; }
+
+    /* Progress bar */
+    .prog-wrap {
+      height: 6px; background: #dde6f2; border-radius: 999px; overflow: hidden; margin-bottom: 18px;
+    }
+    .prog-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), #ff8a4c);
+      width: 16.6%; transition: width .3s ease;
+    }
+
+    /* Stage panel */
+    .stage { display: none; animation: fadeIn .22s ease; }
+    .stage.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f4f8fd 100%);
+      border: 1px solid var(--border); border-left: 5px solid var(--accent);
+      border-radius: var(--radius); padding: 20px 24px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .hero-card h2 { margin: 0 0 4px; color: var(--navy); font-size: 21px; }
+    .hero-card p { margin: 0; color: var(--muted); max-width: 820px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(10,30,60,.04);
+    }
+    .card h3 { margin: 0 0 8px; color: var(--navy); font-size: 16px; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    /* Interactive Checklist */
+    .chk-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+      background: #fafcff; cursor: pointer; margin-bottom: 10px; transition: all .15s ease;
+    }
+    .chk-item:hover { background: #eef5fc; }
+    .chk-item.checked { background: #edf7ed; border-color: #a5d6a7; }
+    .chk-box {
+      width: 22px; height: 22px; border-radius: 6px; border: 2px solid #9eb2c7;
+      display: flex; align-items: center; justify-content: center; font-weight: 800;
+      flex-shrink: 0; margin-top: 2px; background: #fff; color: #fff;
+    }
+    .chk-item.checked .chk-box { background: var(--green); border-color: var(--green); }
+
+    /* Tool cards */
+    .tool-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      background: #fff; display: flex; flex-direction: column; gap: 6px;
+      border-top: 4px solid var(--navy-2);
+    }
+    .tool-card.accent { border-top-color: var(--accent); }
+    .tool-icon { font-size: 24px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; width: fit-content;
+    }
+    .b-blue { background: #ddebf7; color: #00468b; }
+    .b-orange { background: #fce4d6; color: #b8440a; }
+    .b-green { background: #e2efda; color: #2e7d32; }
+    .b-red { background: #ffebee; color: #c62828; }
+
+    /* Subtabs */
+    .subtabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .subtab {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: #edf3fa; color: var(--navy); font-weight: 700; cursor: pointer;
+    }
+    .subtab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+
+    /* Prompt box */
+    pre.prompt-box {
+      background: #0f1c2e; color: #e6f0fb; padding: 14px; border-radius: 8px;
+      font-family: Consolas, monospace; font-size: 12px; white-space: pre-wrap;
+      margin: 8px 0 0; max-height: 220px; overflow: auto;
+    }
+
+    /* Simulated Browser / PAGE Window */
+    .sim-window {
+      border: 1px solid #b9c9dc; border-radius: 12px; overflow: hidden;
+      background: #fff; box-shadow: 0 8px 24px rgba(10,30,60,.1);
+    }
+    .sim-chrome {
+      background: #e9eef5; padding: 8px 12px; display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid #cbd6e4;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #c5d1df; }
+    .dots span:nth-child(1) { background: #ef5350; }
+    .dots span:nth-child(2) { background: #ffca28; }
+    .dots span:nth-child(3) { background: #66bb6a; }
+    .url-bar {
+      flex: 1; background: #fff; border: 1px solid #ccd7e5; border-radius: 999px;
+      padding: 4px 12px; font-size: 12px; color: #3c5068; font-family: Consolas, monospace;
+    }
+    .ext-btn {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff;
+      border: 2px solid #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; box-shadow: 0 2px 6px rgba(0,0,0,.2);
+    }
+    .sim-body {
+      display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 410px;
+    }
+    .sim-page { padding: 16px; background: #f8fafd; border-right: 1px solid var(--border); }
+    .sim-drawer {
+      background: #fff; display: flex; flex-direction: column;
+      border-left: 3px solid var(--navy);
+    }
+    .drawer-head {
+      background: var(--navy); color: #fff; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 3px solid var(--accent);
+    }
+    .drawer-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .drawer-card {
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: #fafcff;
+    }
+    .drawer-card strong { display: block; font-size: 12px; color: var(--navy); margin-bottom: 4px; }
+
+    /* Rubric preview cards */
+    .rubric-row {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; margin-bottom: 8px; transition: all .2s ease;
+    }
+    .rubric-row.created { border-left: 4px solid var(--green); background: #f4fbf4; }
+    .lvls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; font-size: 11px; }
+    .lv { padding: 5px 6px; border-radius: 5px; }
+    .lv1 { background: #fce4d6; }
+    .lv2 { background: #fff2cc; }
+    .lv3 { background: #ddebf7; }
+    .lv4 { background: #e2efda; }
+
+    /* Schedule day cards */
+    .day-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .day-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px;
+    }
+    .day-card h5 { margin: 0 0 6px; text-align: center; color: var(--navy); border-bottom: 1px solid #e6edf5; padding-bottom: 4px; }
+    .slot-line {
+      display: flex; gap: 4px; align-items: center; margin-bottom: 4px; font-size: 11.5px;
+    }
+    .slot-tag {
+      padding: 2px 6px; border-radius: 4px; font-weight: 800; background: #eef3f9; color: var(--navy);
+      min-width: 30px; text-align: center;
+    }
+    .slot-tag.t1 { background: #ddebf7; color: #00468b; }
+    .slot-tag.t2 { background: #fce4d6; color: #b8440a; }
+    .slot-tag.tc { background: #e2efda; color: #2e7d32; }
+    .slot-time {
+      flex: 1; background: #f7faff; border: 1px solid #d5e0ec; border-radius: 4px;
+      padding: 2px 6px; font-family: Consolas, monospace;
+    }
+
+    /* Log console */
+    .log-box {
+      background: #0f1c2e; color: #a7f3d0; font-family: Consolas, monospace;
+      font-size: 11.5px; padding: 8px 10px; border-radius: 6px;
+      height: 110px; overflow: auto;
+    }
+
+    /* Footer nav */
+    .stage-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 99;
+      background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 8px;
+      border-left: 4px solid var(--accent); font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,.22); opacity: 0; pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    #toast.show { opacity: 1; }
+
+    @media (max-width: 980px) {
+      .stepper { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .grid-4, .sim-body, .day-grid, .lvls { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
-<body class="mode-auto">
-
-  <!-- TOP CONTROL BAR (PERFIL PROF. EPAMINONDAS / SENAI-SP) -->
-  <header id="topbar">
-    <div class="tb-brand">
-      <span class="senai-pill">SENAI</span>
-      <span class="tb-title">Simulador Interativo — Automatizador de Critérios no PAGE</span>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-circle" aria-label="APAGE">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+          <path d="M13 2L4.5 13.5h5.8L9.2 22l9.8-12h-6L13 2z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>APAGE – Simulador Interativo da Jornada Completa</h1>
+        <p>Do zero à automação no PAGE: o que criar, quais ferramentas usar e como operar na prática</p>
+      </div>
     </div>
-
-    <div class="tb-group">
-      <button class="tb-btn active" data-mode="auto" title="Modo Automático">Auto</button>
-      <button class="tb-btn tb-hide-sm" data-mode="projector" title="Modo Projetor 16:9">16:9</button>
-      <button class="tb-btn" data-mode="smartphone" title="Modo Smartphone">Celular</button>
-      <button class="tb-btn tb-hide-sm" data-mode="doc" title="Modo Documento A4">A4</button>
-      <span class="tb-divider tb-hide-sm"></span>
-      <button id="btn-font-dec" class="tb-btn tb-hide-sm" title="Diminuir fonte">A-</button>
-      <button id="btn-font-inc" class="tb-btn tb-hide-sm" title="Aumentar fonte">A+</button>
-      <span class="tb-divider"></span>
-      <button id="btn-demo-guided" class="tb-btn primary">▶ Demo Guiada</button>
-      <button id="btn-reset-all" class="tb-btn">↺ Reiniciar</button>
-      <button id="btn-fs" class="tb-btn tb-hide-sm" title="Tela Cheia">⛶</button>
+    <div class="top-actions">
+      <button class="btn btn-sm btn-accent" id="btnAutoPlay">▶ Apresentação Guiada</button>
+      <a class="btn btn-sm btn-ghost" href="transparencia.html" target="_blank">🔎 Transparência</a>
+      <a class="btn btn-sm btn-ghost" href="privacidade.html" target="_blank">🛡️ Privacidade</a>
     </div>
   </header>
 
-  <!-- PALCO PRINCIPAL -->
-  <div id="stage-wrap">
-    <div id="sim-sheet">
+  <main class="container">
+    <!-- Stepper -->
+    <nav class="stepper" id="stepper">
+      <button class="step-pill active" data-step="1"><span class="s-num">Etapa 1</span><span class="s-lbl">🧰 Insumos & Ferramentas</span></button>
+      <button class="step-pill" data-step="2"><span class="s-num">Etapa 2</span><span class="s-lbl">📊 Criar as Planilhas</span></button>
+      <button class="step-pill" data-step="3"><span class="s-num">Etapa 3</span><span class="s-lbl">🧩 Instalar o APAGE</span></button>
+      <button class="step-pill" data-step="4"><span class="s-num">Etapa 4</span><span class="s-lbl">📋 Simular Critérios</span></button>
+      <button class="step-pill" data-step="5"><span class="s-num">Etapa 5</span><span class="s-lbl">📅 Simular Horários</span></button>
+      <button class="step-pill" data-step="6"><span class="s-num">Etapa 6</span><span class="s-lbl">🛡️ Segurança & Início</span></button>
+    </nav>
+    <div class="prog-wrap"><div class="prog-fill" id="progFill"></div></div>
 
-      <!-- CABEÇALHO SENAI -->
-      <section class="sheet-header">
+    <!-- ==================== ETAPA 1 ==================== -->
+    <section class="stage active" id="stage-1">
+      <div class="hero-card">
         <div>
-          <div class="sheet-eyebrow">
-            <span class="eyebrow-badge">100% Offline</span>
-            <span>Aprendizagem Industrial • Eletricista de Manutenção Eletroeletrônica</span>
+          <h2>Etapa 1 — O que você precisa ter em mãos e quais ferramentas usar</h2>
+          <p>Antes de rodar o APAGE, veja os 3 documentos de origem que todo docente já possui e as 4 ferramentas do ecossistema que transformam esses dados em automação segura.</p>
+        </div>
+        <span class="badge b-orange">Tempo de preparo: ~5 min</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📁 Checklist — O que você precisa separar (clique para marcar)</h3>
+          <div class="chk-item" onclick="toggleChk(this)">
+            <div class="chk-box">✓</div>
+            <div>
+              <strong>1. Plano de Curso (PDF ou DOCX)</strong>
+              <div class="muted">Contém as Unidades Curriculares (UCs) e suas Capacidades Técnicas e Socioemocionais — origem da planilha de <em>Critérios</em>.</div>
+            </div>
           </div>
-          <h1>Automatizador de Critérios e Níveis no PAGE — Demonstração Interativa</h1>
-          <p>Ambiente simulado (não altera o PAGE real) para apresentar o cadastro automático das 12 Unidades Curriculares com verbos no Pretérito Perfeito do Indicativo.</p>
+          <div class="chk-item" onclick="toggleChk(this)">
+            <div class="chk-box">✓</div>
+            <div>
+              <strong>2. Calendário Escolar + Grade Semanal da Turma</strong>
+              <div class="muted">Dias letivos, feriados, sábados letivos e divisão de turmas (TC, T1 e T2) — origem da planilha de <em>Horários / Cronograma</em>.</div>
+            </div>
+          </div>
+          <div class="chk-item" onclick="toggleChk(this)">
+            <div class="chk-box">✓</div>
+            <div>
+              <strong>3. Google Chrome ou Microsoft Edge + Acesso ao PAGE</strong>
+              <div class="muted">A extensão APAGE roda diretamente no navegador onde você já está logado no portal PAGE.</div>
+            </div>
+          </div>
         </div>
-        <div class="sheet-actions">
-          <button id="btn-demo-guided-2" class="btn-senai btn-orange">▶ Rodar Demonstração Guiada</button>
-          <button id="btn-toggle-console-top" class="btn-senai">⌨ Abrir Console (F12)</button>
+
+        <div class="card">
+          <h3>🧰 Quais Ferramentas Usar no Ecossistema APAGE</h3>
+          <div class="grid-2">
+            <div class="tool-card">
+              <div class="tool-icon">🤖</div>
+              <span class="badge b-blue">Opcional (Rápido)</span>
+              <strong>IA + Prompts Padrão</strong>
+              <span class="muted">Anexe seu Plano de Curso ou Calendário em qualquer IA usando os Prompts Padrão para gerar a planilha pronta.</span>
+            </div>
+            <div class="tool-card accent">
+              <div class="tool-icon">📊</div>
+              <span class="badge b-orange">Integrado no APAGE</span>
+              <strong>App Coletor APAGE</strong>
+              <span class="muted">Aberto pelo botão <em>📊 Coletor</em>: cruza grade semanal × calendário, separa dias 2h+2h e exporta o <code>.xlsx</code> pronto.</span>
+            </div>
+            <div class="tool-card">
+              <div class="tool-icon">📑</div>
+              <span class="badge b-green">Formato Padrão</span>
+              <strong>Planilha Padrão (.xlsx)</strong>
+              <span class="muted">Estrutura única compatível com <em>Critérios</em> (4 níveis no Pretérito Perfeito) e <em>Horários</em> (<code>Aulas &lt;SIGLA&gt;</code>).</span>
+            </div>
+            <div class="tool-card accent">
+              <div class="tool-icon">⚡</div>
+              <span class="badge b-red">Extensão v2.7</span>
+              <strong>Extensão APAGE</strong>
+              <span class="muted">Importa sua planilha e preenche automaticamente Critérios (inclusive em Lote) e Horários/Cronograma no PAGE.</span>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <div class="sheet-content">
+    <!-- ==================== ETAPA 2 ==================== -->
+    <section class="stage" id="stage-2">
+      <div class="hero-card">
+        <div>
+          <h2>Etapa 2 — Como criar as planilhas de entrada (2 caminhos possíveis)</h2>
+          <p>Você pode escolher gerar a planilha automaticamente com <strong>IA + Prompts Padrão</strong> ou montar visualmente no <strong>App Coletor Integrado</strong> (sem precisar mexer em fórmulas de Excel).</p>
+        </div>
+        <span class="badge b-blue">100% compatível com APAGE v2.7</span>
+      </div>
 
-        <!-- 4 ETAPAS DE APRESENTAÇÃO -->
-        <section class="stepper-grid" aria-label="Etapas de utilização">
-          <button data-step="1" class="step-card is-current">
-            <div class="step-top">
-              <span class="step-num">ETAPA 1</span>
-              <span class="step-badge now">Atual</span>
+      <div class="subtabs">
+        <button class="subtab active" data-sub="pathA">🤖 Caminho A: Gerar com IA + Prompts Padrão</button>
+        <button class="subtab" data-sub="pathB">📊 Caminho B: Montar no App Coletor Integrado</button>
+      </div>
+
+      <div class="subpanel active" id="sub-pathA">
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3>Prompt Padrão 1 — Planilha de Critérios</h3>
+              <button class="btn btn-sm btn-outline" onclick="copyPrompt('p1')">📋 Copiar</button>
             </div>
-            <div class="step-title">Selecionar Turma e UC</div>
-            <div class="step-desc">Abrir Gestão de Critérios no PAGE e escolher a UC desejada.</div>
-          </button>
-
-          <button data-step="2" class="step-card">
-            <div class="step-top">
-              <span class="step-num">ETAPA 2</span>
-              <span class="step-badge">Pendente</span>
+            <p class="muted">Anexe o <strong>Plano de Curso (PDF/DOCX)</strong> na sua IA preferida e cole:</p>
+            <pre class="prompt-box" id="p1">Com base no Plano de Curso anexado, crie uma planilha Excel (.xlsx) no padrão do APAGE:
+1. Uma aba por UC (máx. 31 caracteres) + aba inicial "00 - Resumo".
+2. Colunas: Cód. Crit. | Tipo | Critério (Capacidade) | Cód. Sub. | Subcritério | 1. Não Satisfatório | 2. Apoiado | 3. Parcialmente Autônomo | 4. Autônomo.
+3. Crie exatamente 3 subcritérios por capacidade.
+4. Todos os descritivos devem iniciar com verbo no Pretérito Perfeito do Indicativo.
+5. NÃO mescle células nas colunas A, B e C.</pre>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3>Prompt Padrão 2 — Planilha de Horários</h3>
+              <button class="btn btn-sm btn-outline" onclick="copyPrompt('p2')">📋 Copiar</button>
             </div>
-            <div class="step-title">Colar no Console (F12)</div>
-            <div class="step-desc">Colar o arquivo automatizador_page.js no navegador e dar Enter.</div>
-          </button>
-
-          <button data-step="3" class="step-card">
-            <div class="step-top">
-              <span class="step-num">ETAPA 3</span>
-              <span class="step-badge">Pendente</span>
+            <p class="muted">Anexe o <strong>Calendário Escolar</strong> + grade semanal da turma e cole:</p>
+            <pre class="prompt-box" id="p2">Com base no Calendário Escolar e na grade semanal anexados, crie uma planilha Excel (.xlsx) no padrão do APAGE:
+1. Crie uma aba "Aulas &lt;SIGLA&gt;" por turma (ex.: Aulas M3B).
+2. Colunas: Nº | Data | Dia da Semana | Mês | Semestre | Horas-Aula | Turma 1 — UC | Turma 1 — Docente | Turma 2 — UC | Turma 2 — Docente | Observações.
+3. Dias com divisão de aulas (2 blocos) devem ser separados em 2 linhas de 2h: "Aulas 1–2" e "Aulas 3–4".
+4. Sábados letivos recebem o horário do dia compensado.</pre>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <strong>Teste agora:</strong> clique ao lado para ver o resultado validado que a IA entrega pronto para o APAGE.
             </div>
-            <div class="step-title">Configurar Painel</div>
-            <div class="step-desc">Marcar "Pular já cadastrados", velocidade e clicar em Iniciar.</div>
-          </button>
-
-          <button data-step="4" class="step-card">
-            <div class="step-top">
-              <span class="step-num">ETAPA 4</span>
-              <span class="step-badge">Pendente</span>
-            </div>
-            <div class="step-title">Cadastro Automático</div>
-            <div class="step-desc">Acompanhar o preenchimento e salvamento em lote ao vivo.</div>
-          </button>
-        </section>
-
-        <!-- ÁREA PRINCIPAL: PAGE SIMULADO + PAINEL DO AUTOMATIZADOR -->
-        <div class="workspace-grid">
-
-          <!-- TELA SIMULADA DO PAGE -->
-          <section class="page-window">
-            <div class="browser-chrome">
-              <div class="chrome-dots">
-                <span class="dot r"></span>
-                <span class="dot y"></span>
-                <span class="dot g"></span>
-                <span class="url-bar">http://10.87.169.242:8083/criterios</span>
-              </div>
-              <button id="btn-toggle-console" class="tb-btn">⌨ Console (F12)</button>
-            </div>
-
-            <div class="page-subheader">
-              <div>
-                <div class="sub">PAGE — Plataforma de Avaliação e Gestão Escolar</div>
-                <h2>Gestão de Critérios</h2>
-              </div>
-              <div class="page-filters">
-                <label>Turma:
-                  <select id="page-turma">
-                    <option value="ELE-M3B">ELE-M3B — 2025</option>
-                    <option value="ELE-M2A">ELE-M2A — 2025</option>
-                  </select>
-                </label>
-                <label>UC:
-                  <select id="page-uc"></select>
-                </label>
-              </div>
-            </div>
-
-            <div class="page-body-grid">
-              <!-- Sidebar Capacidades -->
-              <aside class="caps-sidebar">
-                <div class="caps-heading">Capacidades da UC</div>
-                <div id="page-caps-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-              </aside>
-
-              <!-- Área Principal de Critérios -->
-              <main class="page-main">
-                <div class="cap-header-bar">
-                  <div style="flex:1;min-width:0;">
-                    <span id="active-cap-type" class="cap-type-tag">Capacidade Técnica</span>
-                    <h3 id="active-cap-title"></h3>
-                  </div>
-                  <button id="page-btn-new" class="btn-senai">+ Novo critério nesta capacidade</button>
-                </div>
-
-                <!-- Formulário Novo Critério -->
-                <div id="page-form-box" class="form-box hidden">
-                  <div class="form-box-head">
-                    <span>Novo critério (preenchimento automático pelo script)</span>
-                    <span style="color:var(--text-muted);font-weight:600;">0/1000 por campo</span>
-                  </div>
-                  <div class="form-field">
-                    <label>Critério de avaliação *</label>
-                    <textarea id="f-crit" rows="2" readonly></textarea>
-                  </div>
-                  <div class="levels-grid">
-                    <div class="form-field">
-                      <label style="color:var(--lvl-1);">1. Não Satisfatório *</label>
-                      <textarea id="f-n1" rows="2" readonly></textarea>
-                    </div>
-                    <div class="form-field">
-                      <label style="color:var(--lvl-2);">2. Apoiado *</label>
-                      <textarea id="f-n2" rows="2" readonly></textarea>
-                    </div>
-                    <div class="form-field">
-                      <label style="color:var(--lvl-3);">3. Parcialmente Autônomo *</label>
-                      <textarea id="f-n3" rows="2" readonly></textarea>
-                    </div>
-                    <div class="form-field">
-                      <label style="color:var(--lvl-4);">4. Autônomo *</label>
-                      <textarea id="f-n4" rows="2" readonly></textarea>
-                    </div>
-                  </div>
-                  <div style="display:flex;justify-content:flex-end;gap:8px;">
-                    <button id="page-btn-cancel" class="btn-senai btn-ghost">Cancelar</button>
-                    <button id="page-btn-save" class="btn-senai btn-green">Criar critério</button>
-                  </div>
-                </div>
-
-                <!-- Cards de Critérios Cadastrados -->
-                <div id="page-criteria-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-              </main>
-            </div>
-
-            <!-- Console Simulado (F12) -->
-            <div id="sim-console" class="sim-console hidden">
-              <div class="sim-console-head">
-                <span>DevTools • Console (F12)</span>
-                <button id="btn-paste-script" class="btn-senai btn-orange">📋 Simular: Colar automatizador_page.js + Enter</button>
-              </div>
-              <pre id="console-output">// 1. Se o navegador pedir permissão, digite: allow pasting
-// 2. Cole todo o conteúdo de automatizador_page.js e pressione Enter.</pre>
-            </div>
-          </section>
-
-          <!-- PAINEL FLUTUANTE DO AUTOMATIZADOR -->
-          <aside>
-            <div id="auto-panel-placeholder" class="auto-placeholder">
-              <div style="font-size:28px;">⚡</div>
-              <div style="font-weight:800;color:var(--senai-dark);font-size:14px;">Painel do Automatizador (Aguardando ativação)</div>
-              <div style="font-size:12.5px;color:var(--text-muted);line-height:1.45;">
-                No uso real, este painel aparece flutuando sobre o PAGE assim que você cola o arquivo <strong>automatizador_page.js</strong> no Console (F12).
-              </div>
-              <button id="btn-activate-panel" class="btn-senai btn-orange">📋 Simular ativação do Painel</button>
-            </div>
-
-            <div id="auto-panel" class="auto-panel hidden">
-              <div class="auto-head">
-                <div>
-                  <div class="auto-head-title">⚡ Automatizador PAGE – SENAI</div>
-                  <div class="auto-head-sub">12 UCs embutidas (375 critérios) + CSV/JSON</div>
-                </div>
-                <span id="auto-status-pill" class="status-pill">Pronto</span>
-              </div>
-
-              <div>
-                <div style="font-size:11.5px;color:#CBD5E1;margin-bottom:4px;">Unidade Curricular detectada:</div>
-                <select id="auto-uc"></select>
-              </div>
-
-              <div class="auto-opts">
-                <label><input id="opt-skip" type="checkbox" checked /> Pular já cadastrados</label>
-                <label><input id="opt-one" type="checkbox" /> Testar só 1 critério</label>
-                <label><input id="opt-prefix" type="checkbox" /> Incluir código (CT1.1)</label>
-                <label>Vel.:
-                  <select id="opt-speed" style="padding:3px 6px;">
-                    <option value="slow">Didática</option>
-                    <option value="normal" selected>Normal</option>
-                    <option value="fast">Rápida</option>
-                  </select>
-                </label>
-              </div>
-
-              <div class="auto-btns">
-                <button id="auto-start" class="btn-senai btn-green">▶ Iniciar</button>
-                <button id="auto-pause" disabled class="btn-senai btn-amber">⏸ Pausar</button>
-                <button id="auto-stop" disabled class="btn-senai btn-red">⏹ Parar</button>
-              </div>
-
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
-                  <span style="color:#CBD5E1;">Progresso da UC</span>
-                  <span id="auto-counter" style="font-family:Consolas,monospace;font-weight:700;">0 / 0</span>
-                </div>
-                <div class="prog-track"><div id="auto-bar" class="prog-fill"></div></div>
-              </div>
-
-              <div class="stats-row">
-                <div class="stat-card">
-                  <div id="stat-created" class="stat-val" style="color:#4ADE80;">0</div>
-                  <div class="stat-lbl">Criados</div>
-                </div>
-                <div class="stat-card">
-                  <div id="stat-skipped" class="stat-val" style="color:#FBBF24;">0</div>
-                  <div class="stat-lbl">Pulados</div>
-                </div>
-                <div class="stat-card">
-                  <div id="stat-time" class="stat-val" style="color:#38BDF8;">0s</div>
-                  <div class="stat-lbl">Economia*</div>
-                </div>
-              </div>
-
-              <div>
-                <div style="font-size:11.5px;color:#CBD5E1;margin-bottom:4px;">Log em tempo real</div>
-                <div id="auto-log" class="auto-log"></div>
-              </div>
-
-              <div style="font-size:11px;color:#94A3B8;">
-                *Estimativa de ~45 s economizados por critério frente ao cadastro manual.
-              </div>
-            </div>
-          </aside>
+            <button class="btn btn-accent" id="btnSimGenSheet">✨ Simular Validação da Planilha (.xlsx)</button>
+          </div>
+          <div id="simSheetOut" style="margin-top:12px;display:none;" class="rubric-row created">
+            <strong>✅ Planilha validada no padrão APAGE:</strong>
+            <div class="muted" style="margin-top:4px;">• 12 abas de UCs (sem células mescladas em A–C) • 3 subcritérios por capacidade • 100% verbos no Pretérito Perfeito • Aba <code>Aulas M3B</code> com dias divididos em 2 linhas de 2h (<code>Aulas 1–2</code> e <code>Aulas 3–4</code>).</div>
+          </div>
         </div>
       </div>
 
-      <!-- RODAPÉ OFICIAL DO PERFIL -->
-      <footer class="sheet-footer">
-        <span><strong>SENAI-SP</strong> • Eletricista de Manutenção Eletroeletrônica (1.600 h)</span>
-        <span>Elaboração: <strong>Prof. Epaminondas Aparecido da Silva</strong> • Simulador 100% Offline</span>
-      </footer>
+      <div class="subpanel" id="sub-pathB">
+        <div class="card">
+          <h3>📊 Fluxo Visual no App Coletor Integrado (botão "📊 Coletor" dentro do APAGE)</h3>
+          <p class="muted">Sem precisar mexer em fórmulas de Excel: o próprio App Coletor cruza tudo e baixa o arquivo <code>.xlsx</code> pronto!</p>
+          <div class="grid-3" style="margin-top:12px;">
+            <div class="tool-card">
+              <span class="badge b-blue">Aba 1</span>
+              <strong>🏫 Turmas & Grade Semanal</strong>
+              <span class="muted">Cadastre cada turma, turno e blocos de 2ª a Sábado escolhendo <code>TC</code>, <code>T1</code> ou <code>T2</code> e bloco <code>4h</code> ou <code>2h</code>.</span>
+            </div>
+            <div class="tool-card">
+              <span class="badge b-blue">Aba 2</span>
+              <strong>📆 Calendário & Feriados</strong>
+              <span class="muted">Informe início/fim dos semestres, feriados e sábados letivos de compensação com desconto automático.</span>
+            </div>
+            <div class="tool-card accent">
+              <span class="badge b-orange">Aba 3</span>
+              <strong>📅 Prévia Aulas (Automática)</strong>
+              <span class="muted">Gera automaticamente a tabela <code>Aulas &lt;SIGLA&gt;</code> já separando dias divididos em 2 linhas de 2h.</span>
+            </div>
+            <div class="tool-card">
+              <span class="badge b-green">Aba 4</span>
+              <strong>📋 Critérios & Validador</strong>
+              <span class="muted">Edita ou importa UCs e verifica automaticamente se os descritivos estão no Pretérito Perfeito.</span>
+            </div>
+            <div class="tool-card">
+              <span class="badge b-blue">Aba 5</span>
+              <strong>📌 Referências (R1..Rn)</strong>
+              <span class="muted">Organiza referências, assuntos, capacidades e datas planejadas T1/T2.</span>
+            </div>
+            <div class="tool-card accent">
+              <span class="badge b-green">Aba 6</span>
+              <strong>🚀 Exportar Excel (.xlsx)</strong>
+              <span class="muted">Baixa Planilha Unificada, Somente Critérios ou Somente Horários em 1 clique.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 3 ==================== -->
+    <section class="stage" id="stage-3">
+      <div class="hero-card">
+        <div>
+          <h2>Etapa 3 — Como instalar e abrir a extensão APAGE no navegador</h2>
+          <p>A instalação leva menos de 1 minuto. Depois de instalada, basta abrir o portal PAGE e clicar no ícone vermelho com raio ⚡.</p>
+        </div>
+        <span class="badge b-green">Chrome & Microsoft Edge</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>🛒 Opção 1 — Pela Chrome Web Store (Recomendado)</h3>
+          <ol style="padding-left:18px;margin:8px 0;">
+            <li>Abra o link oficial da extensão na <strong>Chrome Web Store</strong>.</li>
+            <li>Clique em <strong>Usar no Chrome</strong> (ou <strong>Obter</strong> no Edge).</li>
+            <li>Clique no ícone de quebra-cabeça 🧩 no canto superior direito e <strong>fixe o ícone ⚡ APAGE</strong>.</li>
+            <li>As atualizações futuras chegam automaticamente!</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>📦 Opção 2 — Instalação Offline (Pacote ZIP)</h3>
+          <ol style="padding-left:18px;margin:8px 0;">
+            <li>Descompacte o arquivo <code>APAGE_Instalador_Completo.zip</code>.</li>
+            <li>Digite <code>chrome://extensions</code> na barra de endereços.</li>
+            <li>Ative o <strong>Modo do desenvolvedor</strong> (canto superior direito).</li>
+            <li>Clique em <strong>Carregar sem compactação</strong> e selecione a pasta <code>extensao-apage</code>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🧪 Teste abrir o painel do APAGE na barra do navegador simulada:</h3>
+        <p class="muted">Clique no botão vermelho <strong>⚡</strong> no canto direito da barra abaixo para ver o painel abrir sobre o PAGE.</p>
+        <div class="sim-window" style="margin-top:10px;">
+          <div class="sim-chrome">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="url-bar">http://10.87.169.242:8083/criterios</div>
+            <button class="ext-btn" id="btnToggleDemoDrawer" title="Clique para abrir o APAGE">⚡</button>
+          </div>
+          <div style="padding:20px;display:flex;justify-content:space-between;align-items:center;min-height:130px;background:#f8fafd;gap:16px;flex-wrap:wrap;">
+            <div>
+              <strong>Portal PAGE aberto na aba do docente</strong>
+              <div class="muted">O APAGE só aparece quando você clica no ícone ⚡ (ou no botão flutuante).</div>
+            </div>
+            <div id="demoDrawerBox" style="display:none;background:#002855;color:#fff;padding:12px 16px;border-radius:10px;border-bottom:3px solid #f26522;">
+              <strong>⚡ APAGE v2.7 aberto!</strong>
+              <div style="font-size:12px;color:#cde0f5;margin-top:3px;">Abas: 📋 Critérios | 📅 Horários / Cronograma | 📊 Coletor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 4 ==================== -->
+    <section class="stage" id="stage-4">
+      <div class="hero-card">
+        <div>
+          <h2>Etapa 4 — Simulador ao Vivo: Cadastro de Critérios & Envio em Lote</h2>
+          <p>Interaja com o simulador abaixo para ver exatamente como o APAGE verifica sua permissão (<code>Leciono</code>), pede confirmação e cadastra cada subcritério com os 4 níveis.</p>
+        </div>
+        <span class="badge b-orange">Interativo — Clique nos botões do painel!</span>
+      </div>
+
+      <div class="sim-window">
+        <div class="sim-chrome">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="url-bar">http://10.87.169.242:8083/criterios</div>
+          <span class="badge b-green">Permissão verificada</span>
+        </div>
+        <div class="sim-body">
+          <div class="sim-page">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div>
+                <strong style="color:var(--navy);font-size:15px;">PAGE — Critérios de Avaliação</strong>
+                <div class="muted" id="critPageSub">Turma: ELE-M3B • UC08 – Instalação de Placas Eletrônicas</div>
+              </div>
+              <span class="badge b-blue" id="critCounter">0 / 3 subcritérios</span>
+            </div>
+            <div id="critCanvas">
+              <div class="rubric-row" id="subRow1">
+                <strong>CT1.1 — Identificação de simbologia de componentes semicondutores</strong> <span class="badge b-blue" id="stRow1">Aguardando</span>
+                <div class="lvls">
+                  <div class="lv lv1"><b>1. Não Satisfatório:</b> Não identificou a simbologia...</div>
+                  <div class="lv lv2"><b>2. Apoiado:</b> Identificou com apoio constante...</div>
+                  <div class="lv lv3"><b>3. Parc. Autônomo:</b> Identificou com orientações pontuais...</div>
+                  <div class="lv lv4"><b>4. Autônomo:</b> Identificou com autonomia e precisão...</div>
+                </div>
+              </div>
+              <div class="rubric-row" id="subRow2">
+                <strong>CT1.2 — Leitura de malhas de alimentação e sinais de controle</strong> <span class="badge b-blue" id="stRow2">Aguardando</span>
+                <div class="lvls">
+                  <div class="lv lv1"><b>1. Não Satisfatório:</b> Não rastreou as malhas...</div>
+                  <div class="lv lv2"><b>2. Apoiado:</b> Rastreou com acompanhamento direto...</div>
+                  <div class="lv lv3"><b>3. Parc. Autônomo:</b> Rastreou com dúvidas pontuais...</div>
+                  <div class="lv lv4"><b>4. Autônomo:</b> Rastreou integralmente com autonomia...</div>
+                </div>
+              </div>
+              <div class="rubric-row" id="subRow3">
+                <strong>CT1.3 — Relação entre esquemático elétrico e layout físico</strong> <span class="badge b-blue" id="stRow3">Aguardando</span>
+                <div class="lvls">
+                  <div class="lv lv1"><b>1. Não Satisfatório:</b> Não relacionou os componentes...</div>
+                  <div class="lv lv2"><b>2. Apoiado:</b> Relacionou parcialmente com auxílio...</div>
+                  <div class="lv lv3"><b>3. Parc. Autônomo:</b> Relacionou a maioria com confirmação...</div>
+                  <div class="lv lv4"><b>4. Autônomo:</b> Relacionou integralmente com precisão...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-drawer">
+            <div class="drawer-head">
+              <strong>⚡ APAGE — 📋 Critérios</strong>
+              <span class="badge b-orange">📊 Coletor</span>
+            </div>
+            <div class="drawer-body">
+              <div class="drawer-card">
+                <strong>1. Planilha Carregada</strong>
+                <div class="muted" id="simFileLabel">Rubricas_Padrao_APAGE.xlsx (12 UCs)</div>
+              </div>
+              <div class="drawer-card">
+                <strong>2. Verificação de Permissão</strong>
+                <select id="simPermSelect" style="width:100%;padding:5px;border-radius:6px;border:1px solid #c5d2e0;">
+                  <option value="leciono">ELE-M3B • UC08 — Status: Leciono ✅</option>
+                  <option value="consulta">ELE-T1B • UC03 — Status: Consulta 🔒</option>
+                </select>
+                <div id="simPermMsg" class="muted" style="margin-top:4px;color:var(--green);font-weight:600;">✅ Autorizado: você leciona esta turma/UC.</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <button class="btn btn-primary btn-sm" id="btnRunCrit">▶ Iniciar Cadastro (UC Atual)</button>
+                <button class="btn btn-accent btn-sm" id="btnRunBatch">🚀 Simular Envio em Lote + Varrer Tudo</button>
+                <button class="btn btn-danger btn-sm" id="btnStopCrit">🛑 PARADA DE EMERGÊNCIA (ESC)</button>
+              </div>
+              <div class="log-box" id="critLog">Pronto. Clique em "Iniciar Cadastro" para testar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 5 ==================== -->
+    <section class="stage" id="stage-5">
+      <div class="hero-card">
+        <div>
+          <h2>Etapa 5 — Simulador ao Vivo: Horários Semanais (TC / T1 / T2) & Cronograma</h2>
+          <p>Ao clicar na aba <strong>📅 Horários / Cronograma</strong> do APAGE, ele navega automaticamente para o planejamento, expande os horários e preenche cada dia da semana — no modo <strong>Parcial</strong> ou <strong>Completo</strong>.</p>
+        </div>
+        <span class="badge b-orange">Suporte a TC, T1, T2 e dias divididos 2h+2h</span>
+      </div>
+
+      <div class="sim-window">
+        <div class="sim-chrome">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="url-bar">http://10.87.169.242:8083/planejamentos/e84a-cronograma</div>
+          <span class="badge b-blue">Cronograma</span>
+        </div>
+        <div class="sim-body">
+          <div class="sim-page">
+            <strong style="color:var(--navy);display:block;margin-bottom:8px;">▼ HORÁRIOS DAS AULAS NA SEMANA</strong>
+            <div class="day-grid" id="simDaysGrid">
+              <div class="day-card"><h5>2ª-feira</h5><div id="d-2a" class="muted" style="text-align:center;">Vazio</div></div>
+              <div class="day-card"><h5>3ª-feira</h5><div id="d-3a" class="muted" style="text-align:center;">Vazio</div></div>
+              <div class="day-card"><h5>4ª-feira</h5><div id="d-4a" class="muted" style="text-align:center;">Vazio</div></div>
+              <div class="day-card"><h5>5ª-feira</h5><div id="d-5a" class="muted" style="text-align:center;">Vazio</div></div>
+              <div class="day-card"><h5>6ª-feira</h5><div id="d-6a" class="muted" style="text-align:center;">Vazio</div></div>
+              <div class="day-card"><h5>SÁBADO</h5><div id="d-sab" class="muted" style="text-align:center;">Vazio</div></div>
+            </div>
+            <div style="margin-top:12px;padding:10px;background:#fff;border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <label style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--navy);">
+                <input type="checkbox" id="simChkT2" disabled /> Trabalhar com Turma 1 e Turma 2 (mostrar colunas T2)
+              </label>
+              <span class="badge b-blue" id="simDatasStatus">Datas Planejadas: aguardando</span>
+            </div>
+          </div>
+
+          <div class="sim-drawer">
+            <div class="drawer-head">
+              <strong>⚡ APAGE — 📅 Horários</strong>
+              <span class="badge b-green">M3B • INPLE</span>
+            </div>
+            <div class="drawer-body">
+              <div class="drawer-card">
+                <strong>Divisão Padrão</strong>
+                <select id="simDivMode" style="width:100%;padding:5px;border-radius:6px;border:1px solid #c5d2e0;">
+                  <option value="auto">Automático (T1/T2 da planilha)</option>
+                  <option value="TC">Forçar TC (Turma Completa)</option>
+                  <option value="T1">Forçar T1 (Turma 1)</option>
+                  <option value="T2">Forçar T2 (Turma 2)</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <button class="btn btn-accent btn-sm" id="btnRunHorPartial">⚡ Preencher Apenas Semana (Parcial)</button>
+                <button class="btn btn-primary btn-sm" id="btnRunHorFull">▶ Preencher Completo (Semana + Datas)</button>
+                <button class="btn btn-outline btn-sm" id="btnResetHor">↺ Limpar Simulação</button>
+              </div>
+              <div class="log-box" id="horLog">Pronto. Escolha Parcial ou Completo para simular.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 6 ==================== -->
+    <section class="stage" id="stage-6">
+      <div class="hero-card">
+        <div>
+          <h2>Etapa 6 — Segurança, Privacidade e Próximos Passos</h2>
+          <p>O APAGE foi projetado para respeitar 100% o fluxo oficial do PAGE, proteger os dados do docente e manter controle humano total em cada ação.</p>
+        </div>
+        <span class="badge b-green">100% Offline & Local</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>🔒 Privacidade Total</h3>
+          <p class="muted">Nenhum dado, planilha, senha ou registro acadêmico é enviado para servidores externos. Tudo roda localmente na memória do seu navegador.</p>
+        </div>
+        <div class="card">
+          <h3>✅ Controle do Docente</h3>
+          <p class="muted">Bloqueio automático em turmas de <em>Consulta</em>, confirmação explícita antes de cada execução e <strong>Parada de Emergência (tecla ESC)</strong> sempre ativa.</p>
+        </div>
+        <div class="card">
+          <h3>🚀 Comece Agora</h3>
+          <p class="muted">Instale a extensão pela Chrome Web Store, clique em <strong>📊 Coletor</strong> para montar sua planilha e economize horas de preenchimento repetitivo.</p>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h3 style="margin:0;">Links Oficiais do Ecossistema APAGE</h3>
+          <div class="muted">Compartilhe este simulador com outros docentes para facilitar o treinamento.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-accent" href="https://chromewebstore.google.com/detail/fdgbligojicgcckpjdjinbjggnoogglg" target="_blank">🛒 Abrir na Chrome Web Store</a>
+          <a class="btn btn-primary" href="transparencia.html" target="_blank">🔎 Ver Transparência Interna</a>
+          <a class="btn btn-outline" href="privacidade.html" target="_blank">🛡️ Política de Privacidade</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="stage-nav">
+      <button class="btn btn-outline" id="btnPrev">← Etapa Anterior</button>
+      <span class="muted" id="stepIndicator">Etapa 1 de 6</span>
+      <button class="btn btn-primary" id="btnNext">Próxima Etapa →</button>
     </div>
-  </div>
+  </main>
+
+  <div id="toast"></div>
 
   <script>
-    const SAMPLE_UCS = [
-      {
-        codigo: 'UC08',
-        nome: 'INPLE_Instalação de Placas Eletrônicas',
-        caps: [
-          {
-            id: 'CT1',
-            tipo: 'Capacidade Técnica',
-            titulo: '1. Interpretar diagramas, esquemáticos, leiaute de placas de circuito impresso (PCI) e especificações técnicas',
-            preExisting: ['Interpretação de esquemáticos analógicos (transistores, MOSFET, optoacopladores e amp-ops)'],
-            subs: [
-              {
-                cod: 'CT1.1',
-                sub: 'Interpretação de esquemáticos analógicos (transistores, MOSFET, optoacopladores e amp-ops)',
-                n1: 'Não interpretou corretamente esquemáticos envolvendo transistores bipolares, MOSFETs, optoacopladores e amplificadores operacionais.',
-                n2: 'Interpretou esquemáticos eletrônicos analógicos com apoio contínuo do docente.',
-                n3: 'Interpretou adequadamente circuitos analógicos em esquemáticos, necessitando de esclarecimentos pontuais sobre polarização ou ganho.',
-                n4: 'Interpretou com autonomia e precisão esquemáticos de circuitos analógicos com semicondutores e amplificadores operacionais.'
-              },
-              {
-                cod: 'CT1.2',
-                sub: 'Interpretação de circuitos digitais (lógica, combinacionais, sequenciais e CIs)',
-                n1: 'Não interpretou circuitos digitais combinacionais, sequenciais, tabelas verdade nem pinagens de circuitos integrados TTL/CMOS.',
-                n2: 'Interpretou esquemáticos digitais e folhas de dados de circuitos integrados com orientação constante.',
-                n3: 'Interpretou a maioria dos circuitos digitais e mapas de simplificação, necessitando de apoio pontual em circuitos sequenciais.',
-                n4: 'Interpretou com autonomia diagramas de lógica digital, circuitos combinacionais, sequenciais e especificações de CIs.'
-              },
-              {
-                cod: 'CT1.3',
-                sub: 'Leitura do leiaute da PCI, máscara de componentes e trilhas',
-                n1: 'Não interpretou o leiaute da PCI, a máscara de componentes, a polaridade nem o roteamento de trilhas e conectores.',
-                n2: 'Interpretou o leiaute e a máscara de componentes da PCI com acompanhamento contínuo.',
-                n3: 'Interpretou corretamente o leiaute e a posição dos componentes na PCI, necessitando de conferência pontual em conectores ou jumpers.',
-                n4: 'Interpretou com autonomia o leiaute completo da PCI, identificando com precisão máscara de componentes, trilhas e conexões.'
-              }
-            ]
-          },
-          {
-            id: 'CT2',
-            tipo: 'Capacidade Técnica',
-            titulo: '2. Selecionar materiais, ferramentas, equipamentos para a instalação de placas de circuitos eletrônicos de acordo com ordem de serviço',
-            preExisting: [],
-            subs: [
-              {
-                cod: 'CT2.1',
-                sub: 'Seleção da PCI, insumos de fixação, invólucro e formulário de requisição',
-                n1: 'Não selecionou corretamente a placa eletrônica, parafusos, espaçadores, suportes, invólucro nem preencheu a requisição.',
-                n2: 'Selecionou a PCI, insumos de montagem e preencheu o formulário de requisição com apoio contínuo.',
-                n3: 'Selecionou corretamente materiais e insumos conforme a ordem de serviço, necessitando de conferência pontual.',
-                n4: 'Selecionou e requisitou com autonomia todos os materiais, fixadores, espaçadores e invólucros compatíveis com a ordem de serviço.'
-              },
-              {
-                cod: 'CT2.2',
-                sub: 'Seleção de ferramentas de precisão, estação de solda e instrumentos',
-                n1: 'Não selecionou adequadamente ferramentas de precisão, estação de solda/retrabalho, sugador, multímetro e osciloscópio.',
-                n2: 'Selecionou ferramentas, equipamentos de soldagem e instrumentos eletrônicos com orientação frequente.',
-                n3: 'Selecionou ferramentas e equipamentos adequados à atividade, necessitando de orientação pontual para acessórios de limpeza ou soldagem.',
-                n4: 'Selecionou e preparou com autonomia todas as ferramentas de precisão, estação de solda e instrumentos de ensaio.'
-              },
-              {
-                cod: 'CT2.3',
-                sub: 'Seleção e preparo de dispositivos de proteção contra descargas eletrostáticas (ESD)',
-                n1: 'Não selecionou nem verificou pulseira, manta e demais equipamentos de proteção ESD antes de manusear placas eletrônicas.',
-                n2: 'Preparou e utilizou os recursos de proteção ESD somente mediante supervisão constante.',
-                n3: 'Selecionou e utilizou proteção ESD adequadamente na maioria das atividades, necessitando de lembretes pontuais.',
-                n4: 'Selecionou, conferiu e utilizou com autonomia todos os dispositivos de proteção ESD antes e durante o manuseio das placas.'
-              }
-            ]
-          },
-          {
-            id: 'CS1',
-            tipo: 'Capacidade Socioemocional',
-            titulo: '1. Demonstrar visão sistêmica (Pensamento analítico)',
-            preExisting: [],
-            subs: [
-              {
-                cod: 'CS1.1',
-                sub: 'Compreensão da integração da placa eletrônica ao sistema maior',
-                n1: 'Não relacionou a função da placa eletrônica ao funcionamento global do equipamento ou sistema eletroeletrônico.',
-                n2: 'Relacionou a placa ao sistema completo apenas com mediação constante do docente.',
-                n3: 'Compreendeu a interação da placa com a maioria dos subsistemas, necessitando de apoio pontual em interfaces.',
-                n4: 'Demonstrou com autonomia visão sistêmica, compreendendo como a placa eletrônica interage com todo o sistema.'
-              },
-              {
-                cod: 'CS1.2',
-                sub: 'Análise de causas e efeitos entre blocos analógicos e digitais',
-                n1: 'Não analisou a relação de causa e efeito entre estágios de alimentação, processamento e saída da placa.',
-                n2: 'Identificou relações entre os blocos funcionais da placa apenas com acompanhamento contínuo.',
-                n3: 'Analisou corretamente a relação entre os principais blocos da placa, necessitando de orientação pontual em interações complexas.',
-                n4: 'Analisou com autonomia as relações de causa e efeito entre todos os estágios analógicos e digitais da placa.'
-              },
-              {
-                cod: 'CS1.3',
-                sub: 'Consideração integrada de qualidade, ESD, segurança e meio ambiente',
-                n1: 'Não considerou de forma integrada os impactos técnicos, de segurança ESD e ambientais de suas ações na instalação.',
-                n2: 'Articulou qualidade, proteção ESD e meio ambiente apenas quando orientado continuamente.',
-                n3: 'Considerou de maneira integrada a maioria dos requisitos técnicos, de segurança e ambientais, com lembretes pontuais.',
-                n4: 'Articulou com autonomia qualidade técnica, proteção ESD, segurança e responsabilidade ambiental em todo o processo.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        codigo: 'UC03',
-        nome: 'FUNEL_Fundamentos da Eletroeletrônica',
-        caps: [
-          {
-            id: 'CB1',
-            tipo: 'Capacidade Básica',
-            titulo: '1. Interpretar unidades de medidas elétricas',
-            preExisting: [],
-            subs: [
-              {
-                cod: 'CB1.1',
-                sub: 'Reconhecimento das grandezas e unidades fundamentais (V, A, Ω, W)',
-                n1: 'Não reconheceu as grandezas fundamentais da eletricidade nem associou corretamente suas unidades de medida.',
-                n2: 'Reconheceu as grandezas e unidades elétricas fundamentais com apoio contínuo de tabelas e do docente.',
-                n3: 'Reconheceu corretamente as grandezas e unidades elétricas, necessitando de conferência pontual em grandezas de potência.',
-                n4: 'Reconheceu e interpretou com autonomia e precisão todas as grandezas e unidades de medidas elétricas.'
-              },
-              {
-                cod: 'CB1.2',
-                sub: 'Conversão de múltiplos, submúltiplos e notação de engenharia',
-                n1: 'Não realizou conversões entre múltiplos e submúltiplos nem aplicou a notação de engenharia e algarismos significativos.',
-                n2: 'Realizou conversões de múltiplos, submúltiplos e notação de engenharia com acompanhamento passo a passo.',
-                n3: 'Realizou conversões de unidades e notação de engenharia adequadamente, necessitando de ajustes pontuais em ordens de grandeza.',
-                n4: 'Realizou com autonomia e exatidão conversões de múltiplos, submúltiplos, algarismos significativos e notação de engenharia.'
-              },
-              {
-                cod: 'CB1.3',
-                sub: 'Interpretação de grandezas analógicas, digitais e sistemas de numeração',
-                n1: 'Não diferenciou sinais analógicos e digitais nem realizou conversões entre sistemas decimal, binário e hexadecimal.',
-                n2: 'Diferenciou sinais analógicos e digitais e converteu bases numéricas com apoio contínuo.',
-                n3: 'Interpretou sinais analógicos e digitais e realizou conversões numéricas, necessitando de validação pontual em hexadecimal.',
-                n4: 'Interpretou com autonomia grandezas analógicas e digitais e executou conversões entre decimal, binário e hexadecimal com precisão.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        codigo: 'UC12',
-        nome: 'MANEL_Manutenção Eletrônica',
-        caps: [
-          {
-            id: 'CT4',
-            tipo: 'Capacidade Técnica',
-            titulo: '4. Identificar falhas por meio de análise sensorial dos equipamentos eletrônicos',
-            preExisting: [],
-            subs: [
-              {
-                cod: 'CT4.1',
-                sub: 'Inspeção visual minuciosa com lupa (solda fria, trilhas, oxidação e componentes estufados)',
-                n1: 'Não identificou anomalias visuais como solda fria, trilhas rompidas, oxidação ou capacitores estufados com apoio de lupa.',
-                n2: 'Identificou defeitos visuais em placas e componentes eletrônicos com orientação contínua.',
-                n3: 'Identificou a maioria das anomalias visuais utilizando lupa adequadamente, necessitando de apoio pontual em soldas SMD.',
-                n4: 'Identificou com autonomia e precisão soldas frias, oxidações, trilhas danificadas e componentes avariados na inspeção visual.'
-              },
-              {
-                cod: 'CT4.2',
-                sub: 'Detecção auditiva e olfativa de anomalias em equipamentos eletrônicos',
-                n1: 'Não percebeu nem interpretou sinais sonoros anormais (zumbidos, estalos, chaveamento irregular) ou odores de sobreaquecimento.',
-                n2: 'Reconheceu indícios auditivos e olfativos de falha apenas mediante direcionamento constante.',
-                n3: 'Identificou indícios auditivos e olfativos relevantes na maioria dos ensaios, necessitando de apoio pontual na associação à causa.',
-                n4: 'Empregou com autonomia e segurança a análise auditiva e olfativa para localizar prontamente indícios de anomalias eletrônicas.'
-              },
-              {
-                cod: 'CT4.3',
-                sub: 'Registro e correlação das evidências sensoriais ao diagnóstico',
-                n1: 'Não registrou as evidências da análise sensorial nem as utilizou para direcionar os testes elétricos subsequentes.',
-                n2: 'Registrou e relacionou as evidências sensoriais aos testes seguintes com apoio contínuo.',
-                n3: 'Registrou as principais evidências sensoriais e direcionou os testes adequadamente, com ajustes pontuais.',
-                n4: 'Correlacionou e registrou com autonomia todas as evidências sensoriais, otimizando as etapas seguintes do diagnóstico.'
-              }
-            ]
-          }
-        ]
-      }
-    ];
+    let currentStep = 1;
+    const totalSteps = 6;
+    let autoPlayTimer = null;
+    let critStopped = false;
 
-    let currentUcIdx = 0;
-    let activeCapIdx = 0;
-    let savedStore = {};
-    let panelVisible = false;
-    let running = false;
-    let paused = false;
-    let stopReq = false;
-    let textScale = 1;
-
-    const $pageUc = document.getElementById('page-uc');
-    const $autoUc = document.getElementById('auto-uc');
-    const $capsList = document.getElementById('page-caps-list');
-    const $capType = document.getElementById('active-cap-type');
-    const $capTitle = document.getElementById('active-cap-title');
-    const $critList = document.getElementById('page-criteria-list');
-    const $formBox = document.getElementById('page-form-box');
-    const $btnNew = document.getElementById('page-btn-new');
-    const $btnSave = document.getElementById('page-btn-save');
-    const $simConsole = document.getElementById('sim-console');
-    const $consoleOut = document.getElementById('console-output');
-    const $autoPlaceholder = document.getElementById('auto-panel-placeholder');
-    const $autoPanel = document.getElementById('auto-panel');
-    const $autoLog = document.getElementById('auto-log');
-    const $autoBar = document.getElementById('auto-bar');
-    const $autoCounter = document.getElementById('auto-counter');
-    const $statCreated = document.getElementById('stat-created');
-    const $statSkipped = document.getElementById('stat-skipped');
-    const $statTime = document.getElementById('stat-time');
-    const $statusPill = document.getElementById('auto-status-pill');
-
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-    function getSpeed() {
-      const v = document.getElementById('opt-speed').value;
-      if (v === 'slow') return { step: 750, type: 14 };
-      if (v === 'fast') return { step: 220, type: 3 };
-      return { step: 420, type: 7 };
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    function initStore() {
-      savedStore = {};
-      for (const uc of SAMPLE_UCS) {
-        for (const cap of uc.caps) {
-          const key = `${uc.codigo}:${cap.id}`;
-          savedStore[key] = [];
-          for (const preTitle of cap.preExisting) {
-            const m = cap.subs.find((s) => s.sub === preTitle);
-            if (m) savedStore[key].push({ titulo: m.sub, n1: m.n1, n2: m.n2, n3: m.n3, n4: m.n4, pre: true });
-          }
-        }
-      }
-    }
-
-    function setStep(stepNum) {
-      document.querySelectorAll('.step-card').forEach((card) => {
-        const s = Number(card.dataset.step);
-        const badge = card.querySelector('.step-badge');
-        card.classList.toggle('is-current', s === stepNum);
-        badge.className = 'step-badge';
-        if (s < stepNum) {
-          badge.textContent = 'Concluída';
-          badge.classList.add('done');
-        } else if (s === stepNum) {
-          badge.textContent = 'Atual';
-          badge.classList.add('now');
-        } else {
-          badge.textContent = 'Pendente';
-        }
+    function goToStep(n) {
+      currentStep = Math.max(1, Math.min(totalSteps, n));
+      document.querySelectorAll('.stage').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === currentStep);
       });
-    }
-
-    function addLog(msg, color = '#CBD5E1') {
-      const div = document.createElement('div');
-      div.style.color = color;
-      div.textContent = `[${new Date().toLocaleTimeString('pt-BR')}] ${msg}`;
-      $autoLog.appendChild(div);
-      $autoLog.scrollTop = $autoLog.scrollHeight;
-    }
-
-    function populateSelectors() {
-      $pageUc.innerHTML = '';
-      $autoUc.innerHTML = '';
-      SAMPLE_UCS.forEach((uc, idx) => {
-        const total = uc.caps.reduce((a, c) => a + c.subs.length, 0);
-        $pageUc.add(new Option(`${uc.codigo} – ${uc.nome}`, idx));
-        $autoUc.add(new Option(`${uc.codigo} – ${uc.nome} (${total} critérios)`, idx));
+      document.querySelectorAll('.step-pill').forEach((p, idx) => {
+        const s = idx + 1;
+        p.classList.toggle('active', s === currentStep);
+        p.classList.toggle('done', s < currentStep);
       });
-      $pageUc.value = currentUcIdx;
-      $autoUc.value = currentUcIdx;
+      document.getElementById('progFill').style.width = `${(currentStep / totalSteps) * 100}%`;
+      document.getElementById('stepIndicator').textContent = `Etapa ${currentStep} de ${totalSteps}`;
+      document.getElementById('btnPrev').disabled = currentStep === 1;
+      document.getElementById('btnNext').textContent = currentStep === totalSteps ? '↺ Reiniciar Jornada' : 'Próxima Etapa →';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderPage() {
-      const uc = SAMPLE_UCS[currentUcIdx];
-      $capsList.innerHTML = '';
+    document.querySelectorAll('.step-pill').forEach(p => {
+      p.addEventListener('click', () => { stopAutoPlay(); goToStep(Number(p.dataset.step)); });
+    });
+    document.getElementById('btnPrev').addEventListener('click', () => { stopAutoPlay(); goToStep(currentStep - 1); });
+    document.getElementById('btnNext').addEventListener('click', () => {
+      stopAutoPlay();
+      goToStep(currentStep === totalSteps ? 1 : currentStep + 1);
+    });
 
-      uc.caps.forEach((cap, idx) => {
-        const key = `${uc.codigo}:${cap.id}`;
-        const count = (savedStore[key] || []).length;
-        const btn = document.createElement('button');
-        btn.className = `cap-item ${idx === activeCapIdx ? 'active' : ''}`;
-        btn.innerHTML = `
-          <div class="cap-item-top">
-            <span class="cap-type-tag">${cap.tipo}</span>
-            <span class="cap-count-pill ${count > 0 ? 'has-items' : ''}">${count} ${count === 1 ? 'Critério' : 'Critérios'}</span>
-          </div>
-          <div class="cap-item-text">${cap.titulo}</div>
-        `;
-        btn.onclick = () => {
-          if (running) return;
-          activeCapIdx = idx;
-          renderPage();
-        };
-        $capsList.appendChild(btn);
-      });
-
-      const activeCap = uc.caps[activeCapIdx];
-      $capType.textContent = activeCap.tipo;
-      $capTitle.textContent = activeCap.titulo;
-
-      const key = `${uc.codigo}:${activeCap.id}`;
-      const items = savedStore[key] || [];
-      $critList.innerHTML = '';
-
-      if (!items.length) {
-        $critList.innerHTML = `
-          <div class="empty-state">
-            Nenhum critério cadastrado nesta capacidade ainda.<br/>
-            Clique em <strong>▶ Iniciar</strong> no painel do automatizador para cadastrar automaticamente.
-          </div>
-        `;
-      } else {
-        items.forEach((item, i) => {
-          const card = document.createElement('div');
-          card.className = 'crit-card';
-          card.innerHTML = `
-            <div class="crit-card-head">
-              <div class="crit-card-title">${i + 1}. ${item.titulo}</div>
-              <span class="tag-origin ${item.pre ? 'pre' : 'bot'}">${item.pre ? 'Já existia' : 'Criado pelo robô'}</span>
-            </div>
-            <div class="levels-grid">
-              <div class="lvl-box l1"><strong style="color:var(--lvl-1);">1. Não Satisfatório:</strong> ${item.n1}</div>
-              <div class="lvl-box l2"><strong style="color:var(--lvl-2);">2. Apoiado:</strong> ${item.n2}</div>
-              <div class="lvl-box l3"><strong style="color:var(--lvl-3);">3. Parcialmente Autônomo:</strong> ${item.n3}</div>
-              <div class="lvl-box l4"><strong style="color:var(--lvl-4);">4. Autônomo:</strong> ${item.n4}</div>
-            </div>
-          `;
-          $critList.appendChild(card);
-        });
+    // Auto-Play Presentation Mode
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        document.getElementById('btnAutoPlay').textContent = '▶ Apresentação Guiada';
       }
     }
+    document.getElementById('btnAutoPlay').addEventListener('click', () => {
+      if (autoPlayTimer) { stopAutoPlay(); return; }
+      document.getElementById('btnAutoPlay').textContent = '⏸ Pausar Apresentação';
+      showToast('Apresentação guiada iniciada (avança a cada 7s)');
+      autoPlayTimer = setInterval(() => {
+        if (currentStep < totalSteps) goToStep(currentStep + 1);
+        else stopAutoPlay();
+      }, 7000);
+    });
 
-    async function typeInto(el, text, charDelay) {
-      el.value = '';
-      const chunk = charDelay <= 4 ? 5 : 3;
-      for (let i = 0; i < text.length; i += chunk) {
-        if (stopReq) return;
-        el.value = text.slice(0, i + chunk);
-        await sleep(charDelay);
-      }
-      el.value = text;
-    }
+    // Etapa 1: Checklist
+    window.toggleChk = function(el) {
+      el.classList.toggle('checked');
+    };
 
-    function activatePanel() {
-      panelVisible = true;
-      $autoPlaceholder.classList.add('hidden');
-      $autoPanel.classList.remove('hidden');
-      $consoleOut.textContent = '> // automatizador_page.js colado e executado!\n✔ Painel flutuante aberto com todas as 12 UCs (375 critérios).';
-      setStep(3);
-      addLog('Painel ativado! UC detectada automaticamente na tela.', '#38BDF8');
-    }
-
-    async function waitIfPaused() {
-      while (paused && !stopReq) await sleep(150);
-    }
-
-    function setRunningUi(isRun) {
-      running = isRun;
-      document.getElementById('auto-start').disabled = isRun;
-      document.getElementById('auto-pause').disabled = !isRun;
-      document.getElementById('auto-stop').disabled = !isRun;
-      $pageUc.disabled = isRun;
-      $autoUc.disabled = isRun;
-      if (!isRun) document.getElementById('auto-pause').textContent = '⏸ Pausar';
-      $statusPill.textContent = isRun ? 'Executando...' : 'Pronto';
-    }
-
-    async function runAutomation() {
-      if (running) return;
-      if (!panelVisible) activatePanel();
-      setStep(4);
-
-      const uc = SAMPLE_UCS[currentUcIdx];
-      const skipDup = document.getElementById('opt-skip').checked;
-      const onlyOne = document.getElementById('opt-one').checked;
-      const usePrefix = document.getElementById('opt-prefix').checked;
-      const total = uc.caps.reduce((a, c) => a + c.subs.length, 0);
-
-      let processed = 0, created = 0, skipped = 0;
-      paused = false; stopReq = false;
-      setRunningUi(true);
-
-      $autoCounter.textContent = `0 / ${total}`;
-      $autoBar.style.width = '0%';
-      $statCreated.textContent = '0';
-      $statSkipped.textContent = '0';
-      $statTime.textContent = '0s';
-      addLog(`Iniciando ${uc.codigo} (${total} critérios na demonstração)...`, '#38BDF8');
-
-      outer:
-      for (let ci = 0; ci < uc.caps.length; ci++) {
-        await waitIfPaused();
-        if (stopReq) break;
-        const cap = uc.caps[ci];
-        activeCapIdx = ci;
-        renderPage();
-        addLog(`Selecionou ${cap.id} (${cap.tipo})`, '#94A3B8');
-        await sleep(getSpeed().step);
-
-        const key = `${uc.codigo}:${cap.id}`;
-        for (const sub of cap.subs) {
-          await waitIfPaused();
-          if (stopReq) break outer;
-
-          const titulo = usePrefix ? `${sub.cod} - ${sub.sub}` : sub.sub;
-          const exists = (savedStore[key] || []).some((x) => x.titulo === titulo);
-
-          if (skipDup && exists) {
-            skipped++; processed++;
-            addLog(`↷ Pulado (já existe): ${sub.cod}`, '#FBBF24');
-            $statSkipped.textContent = String(skipped);
-            $autoCounter.textContent = `${processed} / ${total}`;
-            $autoBar.style.width = `${Math.round((processed / total) * 100)}%`;
-            await sleep(getSpeed().step);
-            continue;
-          }
-
-          $btnNew.classList.add('sim-highlight');
-          await sleep(getSpeed().step);
-          $btnNew.classList.remove('sim-highlight');
-          $formBox.classList.remove('hidden');
-
-          const spd = getSpeed();
-          await typeInto(document.getElementById('f-crit'), titulo, spd.type);
-          await typeInto(document.getElementById('f-n1'), sub.n1, spd.type);
-          await typeInto(document.getElementById('f-n2'), sub.n2, spd.type);
-          await typeInto(document.getElementById('f-n3'), sub.n3, spd.type);
-          await typeInto(document.getElementById('f-n4'), sub.n4, spd.type);
-          if (stopReq) break outer;
-
-          $btnSave.classList.add('sim-highlight');
-          await sleep(spd.step);
-          $btnSave.classList.remove('sim-highlight');
-
-          savedStore[key].push({ titulo, n1: sub.n1, n2: sub.n2, n3: sub.n3, n4: sub.n4, pre: false });
-          $formBox.classList.add('hidden');
-          renderPage();
-
-          created++; processed++;
-          $statCreated.textContent = String(created);
-          $statTime.textContent = `${created * 45}s`;
-          $autoCounter.textContent = `${processed} / ${total}`;
-          $autoBar.style.width = `${Math.round((processed / total) * 100)}%`;
-          addLog(`✔ Criado (${created}): ${sub.cod} – ${sub.sub.slice(0, 34)}...`, '#4ADE80');
-
-          if (onlyOne) {
-            addLog('Modo teste (1 critério) finalizado.', '#38BDF8');
-            break outer;
-          }
-          await sleep(spd.step);
-        }
-      }
-
-      $formBox.classList.add('hidden');
-      addLog(stopReq ? 'Simulação interrompida.' : `Concluído! ${created} criado(s), ${skipped} pulado(s).`, stopReq ? '#F87171' : '#4ADE80');
-      setRunningUi(false);
-    }
-
-    function resetAll() {
-      stopReq = true; paused = false;
-      setRunningUi(false);
-      initStore();
-      activeCapIdx = 0;
-      panelVisible = false;
-      $formBox.classList.add('hidden');
-      $simConsole.classList.add('hidden');
-      $autoPanel.classList.add('hidden');
-      $autoPlaceholder.classList.remove('hidden');
-      $autoLog.innerHTML = '';
-      $autoBar.style.width = '0%';
-      $autoCounter.textContent = '0 / 0';
-      $statCreated.textContent = '0';
-      $statSkipped.textContent = '0';
-      $statTime.textContent = '0s';
-      setStep(1);
-      renderPage();
-    }
-
-    async function runGuidedDemo() {
-      resetAll();
-      await sleep(450);
-      setStep(2);
-      $simConsole.classList.remove('hidden');
-      await sleep(850);
-      activatePanel();
-      await sleep(750);
-      runAutomation();
-    }
-
-    // Controles do perfil SENAI (Topbar: Modos, A-/A+, Fullscreen)
-    document.querySelectorAll('#topbar [data-mode]').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('#topbar [data-mode]').forEach((b) => b.classList.remove('active'));
+    // Etapa 2: Subtabs + Copy Prompts + Sheet Simulation
+    document.querySelectorAll('.subtab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.subpanel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
-        document.body.className = 'mode-' + btn.dataset.mode;
-      };
+        document.getElementById('sub-' + btn.dataset.sub).classList.add('active');
+      });
+    });
+    window.copyPrompt = function(id) {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard?.writeText(txt);
+      showToast('Prompt copiado para a área de transferência!');
+    };
+    document.getElementById('btnSimGenSheet').addEventListener('click', () => {
+      const out = document.getElementById('simSheetOut');
+      out.style.display = 'block';
+      showToast('Planilha padrão validada com 0 erros!');
     });
 
-    document.getElementById('btn-font-dec').onclick = () => {
-      textScale = Math.max(0.85, +(textScale - 0.08).toFixed(2));
-      document.documentElement.style.setProperty('--text-scale', textScale);
-    };
-    document.getElementById('btn-font-inc').onclick = () => {
-      textScale = Math.min(1.3, +(textScale + 0.08).toFixed(2));
-      document.documentElement.style.setProperty('--text-scale', textScale);
-    };
-    document.getElementById('btn-fs').onclick = () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
-    };
-
-    // Controles do Simulador
-    $pageUc.onchange = () => { currentUcIdx = Number($pageUc.value); $autoUc.value = currentUcIdx; activeCapIdx = 0; renderPage(); };
-    $autoUc.onchange = () => { currentUcIdx = Number($autoUc.value); $pageUc.value = currentUcIdx; activeCapIdx = 0; renderPage(); };
-
-    const toggleConsole = () => {
-      $simConsole.classList.toggle('hidden');
-      if (!$simConsole.classList.contains('hidden') && !panelVisible) setStep(2);
-    };
-    document.getElementById('btn-toggle-console').onclick = toggleConsole;
-    document.getElementById('btn-toggle-console-top').onclick = toggleConsole;
-    document.getElementById('btn-paste-script').onclick = activatePanel;
-    document.getElementById('btn-activate-panel').onclick = () => { $simConsole.classList.remove('hidden'); activatePanel(); };
-    document.getElementById('auto-start').onclick = runAutomation;
-    document.getElementById('auto-pause').onclick = () => {
-      paused = !paused;
-      document.getElementById('auto-pause').textContent = paused ? '▶ Continuar' : '⏸ Pausar';
-      $statusPill.textContent = paused ? 'Pausado' : 'Executando...';
-      addLog(paused ? 'Pausado.' : 'Retomado.', '#FBBF24');
-    };
-    document.getElementById('auto-stop').onclick = () => { stopReq = true; paused = false; };
-    document.getElementById('btn-reset-all').onclick = resetAll;
-    document.getElementById('btn-demo-guided').onclick = runGuidedDemo;
-    document.getElementById('btn-demo-guided-2').onclick = runGuidedDemo;
-
-    document.querySelectorAll('.step-card').forEach((card) => {
-      card.onclick = () => {
-        const s = Number(card.dataset.step);
-        if (s === 1) setStep(1);
-        if (s === 2) { $simConsole.classList.remove('hidden'); setStep(2); }
-        if (s === 3) { $simConsole.classList.remove('hidden'); activatePanel(); }
-        if (s === 4) runAutomation();
-      };
+    // Etapa 3: Simulated extension toggle
+    document.getElementById('btnToggleDemoDrawer').addEventListener('click', () => {
+      const box = document.getElementById('demoDrawerBox');
+      const open = box.style.display === 'none';
+      box.style.display = open ? 'block' : 'none';
+      if (open) showToast('Painel APAGE aberto sobre o PAGE!');
     });
 
-    initStore();
-    populateSelectors();
-    setStep(1);
-    renderPage();
+    // Etapa 4: Live Criteria Simulation
+    const permSel = document.getElementById('simPermSelect');
+    const permMsg = document.getElementById('simPermMsg');
+    permSel.addEventListener('change', () => {
+      if (permSel.value === 'leciono') {
+        permMsg.textContent = '✅ Autorizado: você leciona esta turma/UC.';
+        permMsg.style.color = '#2e7d32';
+      } else {
+        permMsg.textContent = '🔒 Bloqueado: turma em modo Consulta (APAGE protege contra edição indevida).';
+        permMsg.style.color = '#c62828';
+      }
+    });
+
+    function appendLog(id, msg) {
+      const el = document.getElementById(id);
+      el.innerHTML += `<div>${msg}</div>`;
+      el.scrollTop = el.scrollHeight;
+    }
+
+    async function runCritSim(batchMode) {
+      if (permSel.value !== 'leciono') {
+        showToast('Bloqueado: você está em modo Consulta nesta turma!');
+        appendLog('critLog', '[SEGURANÇA] Ação bloqueada — permissão "Consulta".');
+        return;
+      }
+      critStopped = false;
+      document.getElementById('critLog').innerHTML = '';
+      [1, 2, 3].forEach(i => {
+        document.getElementById('subRow' + i).classList.remove('created');
+        const st = document.getElementById('stRow' + i);
+        st.textContent = 'Aguardando';
+        st.className = 'badge b-blue';
+      });
+      document.getElementById('critCounter').textContent = '0 / 3 subcritérios';
+      appendLog('critLog', batchMode ? '🚀 Envio em Lote iniciado (UCs "Leciono")...' : '▶ Confirmação aceita. Iniciando cadastro...');
+
+      for (let i = 1; i <= 3; i++) {
+        if (critStopped) {
+          appendLog('critLog', '🛑 PARADA DE EMERGÊNCIA acionada pelo docente.');
+          return;
+        }
+        const st = document.getElementById('stRow' + i);
+        st.textContent = 'Preenchendo...';
+        st.className = 'badge b-orange';
+        appendLog('critLog', `→ Preenchendo CT1.${i} (4 níveis no Pretérito Perfeito)...`);
+        await new Promise(r => setTimeout(r, 750));
+        if (critStopped) {
+          appendLog('critLog', '🛑 PARADA DE EMERGÊNCIA acionada pelo docente.');
+          return;
+        }
+        document.getElementById('subRow' + i).classList.add('created');
+        st.textContent = '✅ Salvo';
+        st.className = 'badge b-green';
+        document.getElementById('critCounter').textContent = `${i} / 3 subcritérios`;
+      }
+      if (batchMode) {
+        appendLog('critLog', '🔄 Auditoria "Varrer Tudo": 100% dos itens verificados!');
+      }
+      appendLog('critLog', '🎉 Concluído com sucesso!');
+      showToast('Critérios cadastrados com sucesso na simulação!');
+    }
+
+    document.getElementById('btnRunCrit').addEventListener('click', () => runCritSim(false));
+    document.getElementById('btnRunBatch').addEventListener('click', () => runCritSim(true));
+    document.getElementById('btnStopCrit').addEventListener('click', () => {
+      critStopped = true;
+      showToast('🛑 Parada de emergência acionada!');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { critStopped = true; stopAutoPlay(); }
+    });
+
+    // Etapa 5: Live Schedule Simulation
+    function resetHorSim() {
+      ['d-2a','d-3a','d-4a','d-5a','d-6a','d-sab'].forEach(id => {
+        document.getElementById(id).innerHTML = '<span class="muted">Vazio</span>';
+      });
+      document.getElementById('simChkT2').checked = false;
+      document.getElementById('simDatasStatus').textContent = 'Datas Planejadas: aguardando';
+      document.getElementById('simDatasStatus').className = 'badge b-blue';
+      document.getElementById('horLog').innerHTML = 'Pronto. Escolha Parcial ou Completo para simular.';
+    }
+
+    async function runHorSim(fullMode) {
+      resetHorSim();
+      const mode = document.getElementById('simDivMode').value;
+      const d1 = mode === 'auto' ? 'T2' : mode;
+      const d2 = mode === 'auto' ? 'T1' : mode;
+      const d3 = mode === 'auto' ? 'TC' : mode;
+      const cls = v => v === 'T1' ? 't1' : v === 'T2' ? 't2' : 'tc';
+
+      document.getElementById('horLog').innerHTML = '';
+      appendLog('horLog', '🧭 Navegando para /planejamentos e expandindo horários...');
+      await new Promise(r => setTimeout(r, 450));
+
+      document.getElementById('d-2a').innerHTML = `
+        <div class="slot-line"><span class="slot-tag ${cls(d1)}">${d1}</span><span class="slot-time">07:30-09:30</span></div>
+        <div class="slot-line"><span class="slot-tag ${cls(d2)}">${d2}</span><span class="slot-time">09:30-11:30</span></div>
+      `;
+      appendLog('horLog', `✓ 2ª-feira: dia dividido (2h + 2h) → ${d1} 07:30-09:30 | ${d2} 09:30-11:30`);
+      await new Promise(r => setTimeout(r, 450));
+
+      document.getElementById('d-3a').innerHTML = `
+        <div class="slot-line"><span class="slot-tag ${cls(d3)}">${d3}</span><span class="slot-time">07:30-11:30</span></div>
+      `;
+      appendLog('horLog', `✓ 3ª-feira: dia inteiro (4h) → ${d3} 07:30-11:30`);
+      await new Promise(r => setTimeout(r, 450));
+
+      document.getElementById('d-sab').innerHTML = `
+        <div class="slot-line"><span class="slot-tag ${cls(d3)}">${d3}</span><span class="slot-time">07:30-11:30</span></div>
+      `;
+      appendLog('horLog', `✓ SÁBADO letivo: compensação → ${d3} 07:30-11:30`);
+
+      if (fullMode) {
+        await new Promise(r => setTimeout(r, 450));
+        document.getElementById('simChkT2').checked = true;
+        document.getElementById('simDatasStatus').textContent = '✅ Datas Planejadas T1 e T2 preenchidas (37 dias)';
+        document.getElementById('simDatasStatus').className = 'badge b-green';
+        appendLog('horLog', '✓ Checkbox T1/T2 marcado e Datas Planejadas preenchidas!');
+      } else {
+        document.getElementById('simDatasStatus').textContent = '⚡ Modo Parcial: apenas Horários da Semana';
+        document.getElementById('simDatasStatus').className = 'badge b-orange';
+        appendLog('horLog', '⚡ Modo Parcial concluído (apenas horários semanais).');
+      }
+      showToast(fullMode ? 'Horários + Cronograma completo simulados!' : 'Horários da semana (Parcial) simulados!');
+    }
+
+    document.getElementById('btnRunHorPartial').addEventListener('click', () => runHorSim(false));
+    document.getElementById('btnRunHorFull').addEventListener('click', () => runHorSim(true));
+    document.getElementById('btnResetHor').addEventListener('click', resetHorSim);
   </script>
 </body>
 </html>
