@@ -3,59 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APAGE – Simulador Interativo Completo da Jornada de Uso</title>
+  <title>APAGE – Simulador Interativo Completo | Prof. Epaminondas Aparecido da Silva</title>
+  <meta name="author" content="Prof. Epaminondas Aparecido da Silva" />
   <style>
     :root {
       --navy: #002855;
-      --navy-2: #003e7e;
-      --accent: #f26522;
-      --accent-dark: #d95212;
-      --red: #e53935;
-      --green: #2e7d32;
-      --blue-soft: #eaf2fb;
-      --bg: #f2f5fa;
-      --card: #ffffff;
-      --border: #d8e2ee;
+      --navy-deeper: #071933;
+      --navy-2: #00468B;
+      --accent: #F26522;
+      --accent-dark: #D95314;
+      --red: #E53935;
+      --green: #15803D;
+      --blue-soft: #EAF2FB;
+      --bg: #F5F7FB;
+      --card: #FFFFFF;
+      --border: #D7E0EE;
       --text: #142238;
-      --muted: #5a6d82;
-      --radius: 12px;
+      --muted: #4A5B74;
+      --radius: 10px;
+      --text-scale: 1;
+      --topbar-h: 54px;
     }
-    * { box-sizing: border-box; }
-    body {
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at center, #13284A 0%, #091324 100%);
       color: var(--text);
       line-height: 1.5;
-      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Topbar */
+    /* Fixed Top Control Bar (4 Layout Modes + Zoom + Fullscreen + Print) */
     .topbar {
-      background: linear-gradient(135deg, var(--navy) 0%, #001a38 100%);
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      min-height: var(--topbar-h);
+      background: linear-gradient(90deg, var(--navy-deeper) 0%, var(--navy) 60%, var(--navy-2) 100%);
       color: #fff;
-      padding: 14px 24px;
-      border-bottom: 3px solid var(--accent);
+      padding: 6px 14px;
+      border-bottom: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
       flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 4px 14px rgba(0,20,50,.22);
+      z-index: 1000;
+      box-shadow: 0 3px 14px rgba(0,0,0,.38);
+      user-select: none;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo-circle {
-      width: 44px; height: 44px; border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       background: var(--red); display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 0 3px rgba(255,255,255,.18);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.22);
       flex-shrink: 0;
     }
-    .brand h1 { margin: 0; font-size: 18px; letter-spacing: .2px; }
-    .brand p { margin: 0; font-size: 12px; color: #c7d9ee; }
-    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .brand h1 { margin: 0; font-size: 14.5px; letter-spacing: .2px; white-space: nowrap; }
+    .brand p { margin: 0; font-size: 11px; color: #c7d9ee; white-space: nowrap; }
+    .top-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .tb-divider { width: 1px; height: 22px; background: rgba(255,255,255,.22); margin: 0 3px; }
+    .tb-btn {
+      background: rgba(255,255,255,.12); color: #fff;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 6px;
+      padding: 5px 8px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      transition: all .15s ease; text-decoration: none; white-space: nowrap;
+    }
+    .tb-btn:hover { background: rgba(255,255,255,.24); }
+    .tb-btn.active, .tb-btn.primary {
+      background: var(--accent); border-color: #ff8c52; color: #fff;
+      box-shadow: 0 0 0 2px rgba(242,101,34,.32);
+    }
+
+    /* Main Presentation Stage (#stage-wrap + #sim-sheet) */
+    #stage-wrap {
+      margin-top: var(--topbar-h);
+      padding: 18px 18px 32px;
+      display: flex;
+      justify-content: center;
+    }
+    #sim-sheet {
+      width: 100%;
+      max-width: 1340px;
+      background: var(--bg);
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 20px 22px 26px;
+      font-size: calc(13.5px * var(--text-scale));
+    }
+
+    /* Layout Modes */
+    body.mode-projector #sim-sheet { max-width: 1280px; }
+    body.mode-smartphone { background: var(--bg); }
+    body.mode-smartphone #stage-wrap { margin-top: 96px; padding: 8px; }
+    body.mode-smartphone #sim-sheet { max-width: 440px; border-radius: 10px; padding: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+    body.mode-smartphone .stepper,
+    body.mode-smartphone .grid-2,
+    body.mode-smartphone .grid-3,
+    body.mode-smartphone .grid-4,
+    body.mode-smartphone .sim-body,
+    body.mode-smartphone .day-grid,
+    body.mode-smartphone .lvls { grid-template-columns: 1fr !important; }
+    body.mode-smartphone .brand p, body.mode-smartphone .tb-hide-sm { display: none; }
+
+    body.mode-doc { background: #E5EAF2; }
+    body.mode-doc #sim-sheet { max-width: 960px; box-shadow: 0 8px 24px rgba(0,40,85,.14); }
+    body.mode-doc .stage { display: block !important; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 2px dashed #c8d5e6; }
+    body.mode-doc .stepper, body.mode-doc .prog-wrap, body.mode-doc .stage-nav { display: none !important; }
+
+    @media print {
+      .topbar, .stepper, .prog-wrap, .stage-nav, #toast { display: none !important; }
+      html, body { background: #fff !important; }
+      #stage-wrap { margin: 0 !important; padding: 0 !important; }
+      #sim-sheet { max-width: 100% !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
+      .stage { display: block !important; page-break-inside: avoid; margin-bottom: 18px; }
+    }
+
+    .sheet-footer {
+      margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted);
+    }
 
     /* Buttons */
     .btn {
@@ -80,7 +153,7 @@
     .btn:disabled { opacity: .5; cursor: not-allowed; }
 
     /* Stepper */
-    .container { max-width: 1320px; margin: 20px auto 56px; padding: 0 20px; }
+    .container { width: 100%; }
     .stepper {
       display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
       margin-bottom: 18px;
@@ -292,22 +365,35 @@
   <header class="topbar">
     <div class="brand">
       <div class="logo-circle" aria-label="APAGE">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff">
           <path d="M13 2L4.5 13.5h5.8L9.2 22l9.8-12h-6L13 2z"/>
         </svg>
       </div>
       <div>
-        <h1>APAGE – Simulador Interativo da Jornada Completa</h1>
-        <p>Do zero à automação no PAGE: o que criar, quais ferramentas usar e como operar na prática</p>
+        <h1>APAGE – Simulador da Jornada Completa</h1>
+        <p>Prof. Epaminondas Aparecido da Silva</p>
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn btn-sm btn-accent" id="btnAutoPlay">▶ Apresentação Guiada</button>
-      <a class="btn btn-sm btn-ghost" href="transparencia.html" target="_blank">🔎 Transparência</a>
-      <a class="btn btn-sm btn-ghost" href="privacidade.html" target="_blank">🛡️ Privacidade</a>
+      <button class="tb-btn active" data-mode="auto" title="Modo Automático">🖥️ Auto</button>
+      <button class="tb-btn" data-mode="projector" title="Modo Projetor 16:9">📽️ 16:9</button>
+      <button class="tb-btn" data-mode="smartphone" title="Modo Smartphone">📱 Celular</button>
+      <button class="tb-btn" data-mode="doc" title="Modo Documento A4 / Todas as etapas">📄 Doc A4</button>
+      <span class="tb-divider tb-hide-sm"></span>
+      <button class="tb-btn tb-hide-sm" id="btnFontMinus" title="Diminuir fonte">A-</button>
+      <button class="tb-btn tb-hide-sm" id="btnFontReset" title="Tamanho padrão">100%</button>
+      <button class="tb-btn tb-hide-sm" id="btnFontPlus" title="Aumentar fonte">A+</button>
+      <span class="tb-divider tb-hide-sm"></span>
+      <button class="tb-btn primary" id="btnAutoPlay">▶ Guiado</button>
+      <button class="tb-btn tb-hide-sm" id="btnPrint" title="Imprimir / Salvar PDF">🖨️ PDF</button>
+      <button class="tb-btn tb-hide-sm" id="btnFullscreen" title="Tela cheia">⛶</button>
+      <a class="tb-btn tb-hide-sm" href="transparencia.html" target="_blank">🔎</a>
+      <a class="tb-btn tb-hide-sm" href="privacidade.html" target="_blank">🛡️</a>
     </div>
   </header>
 
+  <div id="stage-wrap">
+  <div id="sim-sheet">
   <main class="container">
     <!-- Stepper -->
     <nav class="stepper" id="stepper">
@@ -731,7 +817,14 @@
       <span class="muted" id="stepIndicator">Etapa 1 de 6</span>
       <button class="btn btn-primary" id="btnNext">Próxima Etapa →</button>
     </div>
+
+    <footer class="sheet-footer">
+      <span><strong>APAGE v2.7</strong> — Simulador Interativo da Jornada de Uso</span>
+      <span>Autor: <strong>Prof. Epaminondas Aparecido da Silva</strong> • 100% Offline</span>
+    </footer>
   </main>
+  </div>
+  </div>
 
   <div id="toast"></div>
 
@@ -956,6 +1049,46 @@
     document.getElementById('btnRunHorPartial').addEventListener('click', () => runHorSim(false));
     document.getElementById('btnRunHorFull').addEventListener('click', () => runHorSim(true));
     document.getElementById('btnResetHor').addEventListener('click', resetHorSim);
+
+    // ===== PERFIL DE LAYOUT (4 MODOS + ZOOM A-/A+ + TELA CHEIA + PDF) =====
+    let textScale = 1;
+    function applyLayoutMode(mode) {
+      document.body.classList.remove('mode-auto', 'mode-projector', 'mode-smartphone', 'mode-doc');
+      document.body.classList.add('mode-' + mode);
+      document.querySelectorAll('.tb-btn[data-mode]').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      try { localStorage.setItem('apage_sim_layout_mode', mode); } catch (_) {}
+      const labels = { auto: 'Modo Automático', projector: 'Modo Projetor 16:9', smartphone: 'Modo Smartphone', doc: 'Modo Documento A4 (Todas as Etapas)' };
+      showToast(labels[mode] || mode);
+    }
+    document.querySelectorAll('.tb-btn[data-mode]').forEach(b => {
+      b.addEventListener('click', () => applyLayoutMode(b.dataset.mode));
+    });
+    function applyScale(s) {
+      textScale = Math.max(0.8, Math.min(1.35, Number(s.toFixed(2))));
+      document.documentElement.style.setProperty('--text-scale', String(textScale));
+      const rBtn = document.getElementById('btnFontReset');
+      if (rBtn) rBtn.textContent = `${Math.round(textScale * 100)}%`;
+    }
+    document.getElementById('btnFontMinus')?.addEventListener('click', () => applyScale(textScale - 0.1));
+    document.getElementById('btnFontReset')?.addEventListener('click', () => applyScale(1));
+    document.getElementById('btnFontPlus')?.addEventListener('click', () => applyScale(textScale + 0.1));
+    document.getElementById('btnPrint')?.addEventListener('click', () => {
+      applyLayoutMode('doc');
+      setTimeout(() => window.print(), 250);
+    });
+    document.getElementById('btnFullscreen')?.addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    });
+    try {
+      const savedMode = localStorage.getItem('apage_sim_layout_mode');
+      if (savedMode && ['auto','projector','smartphone','doc'].includes(savedMode)) {
+        document.body.classList.add('mode-' + savedMode);
+        document.querySelectorAll('.tb-btn[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === savedMode));
+      }
+    } catch (_) {}
   </script>
 </body>
 </html>
