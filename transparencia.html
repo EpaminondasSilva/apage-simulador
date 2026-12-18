@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Transparência do Processo Interno — App Automatizador PAGE (SENAI-SP) | Prof. Epaminondas Aparecido da Silva</title>
+  <meta name="author" content="Prof. Epaminondas Aparecido da Silva" />
+  <meta name="description" content="Página interativa 100% offline explicando com total transparência o funcionamento interno, a segurança, as permissões e o fluxo de execução do App Automatizador PAGE." />
+  <style>
+/* ==========================================================================
+   SENAI TECHNICAL PRESENTATION — TRANSPARÊNCIA DO PROCESSO INTERNO
+   Autor: Prof. Epaminondas Aparecido da Silva
+   100% Offline | 4 Modes (Auto, 16:9 Projector, Smartphone, Doc A4/PDF)
+   ========================================================================== */
+
+:root {
+  --senai-blue: #00468B;
+  --senai-dark: #002855;
+  --senai-deeper: #071933;
+  --senai-orange: #F26522;
+  --senai-orange-hover: #D95314;
+  --senai-cyan: #00A8E8;
+  --bg-page: #0B1526;
+  --bg-slide: #F5F7FB;
+  --bg-card: #FFFFFF;
+  --text-main: #142238;
+  --text-muted: #4A5B74;
+  --border-soft: #D7E0EE;
+
+  --ok: #15803D;
+  --ok-bg: #F0FDF4;
+  --warn: #D97706;
+  --warn-bg: #FFFBEB;
+  --danger: #DC2626;
+  --danger-bg: #FEF2F2;
+  --info: #0284C7;
+  --info-bg: #F0F9FF;
+
+  --text-scale: 1;
+  --topbar-h: 52px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at center, #13284A 0%, #091324 100%);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== TOP CONTROL BAR ==================== */
+#topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  background: linear-gradient(90deg, var(--senai-deeper) 0%, var(--senai-dark) 60%, var(--senai-blue) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 10px;
+  z-index: 1000;
+  border-bottom: 2px solid var(--senai-orange);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+  user-select: none;
+}
+
+.tb-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.senai-pill {
+  background: var(--senai-orange);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.tb-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-group { display: flex; align-items: center; gap: 5px; }
+.tb-divider { width: 1px; height: 24px; background: rgba(255,255,255,0.22); margin: 0 4px; }
+.tb-btn {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.tb-btn:hover { background: rgba(255,255,255,0.24); }
+.tb-btn.active, .tb-btn.primary { background: var(--senai-orange); border-color: #FF8C52; }
+
+/* ==================== MAIN SHEET ==================== */
+#stage-wrap {
+  margin-top: var(--topbar-h);
+  padding: 18px 18px 30px;
+  display: flex;
+  justify-content: center;
+}
+
+#sheet {
+  width: 100%;
+  max-width: 1320px;
+  background: var(--bg-slide);
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  overflow: hidden;
+  font-size: calc(13.5px * var(--text-scale));
+}
+
+body.mode-projector #sheet { max-width: 1280px; }
+body.mode-doc { background: #E5EAF2; }
+body.mode-doc #sheet { max-width: 960px; box-shadow: 0 8px 24px rgba(0,40,85,0.12); }
+body.mode-smartphone { background: var(--bg-slide); }
+body.mode-smartphone #topbar { flex-wrap: wrap; height: auto; padding: 6px 8px; }
+body.mode-smartphone .tb-title, body.mode-smartphone .tb-hide-sm { display: none; }
+body.mode-smartphone #stage-wrap { margin-top: 84px; padding: 8px; }
+body.mode-smartphone .grid-4,
+body.mode-smartphone .grid-3,
+body.mode-smartphone .grid-2,
+body.mode-smartphone .pipeline-grid,
+body.mode-smartphone .detail-grid { grid-template-columns: 1fr !important; }
+
+/* ==================== HERO ==================== */
+.hero {
+  background: linear-gradient(135deg, var(--senai-deeper) 0%, var(--senai-dark) 55%, var(--senai-blue) 100%);
+  color: #fff;
+  padding: 20px 24px;
+  border-bottom: 3px solid var(--senai-orange);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #BAE6FD;
+  margin-bottom: 5px;
+}
+
+.badge-orange {
+  background: var(--senai-orange);
+  color: #fff;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.hero h1 { margin: 0; font-size: calc(20px * var(--text-scale)); font-weight: 800; }
+.hero p { margin: 5px 0 0; font-size: calc(13px * var(--text-scale)); color: rgba(255,255,255,0.88); max-width: 780px; }
+
+.content {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ==================== SECTION HEADINGS ==================== */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sec-title {
+  margin: 0;
+  font-size: calc(15.5px * var(--text-scale));
+  font-weight: 800;
+  color: var(--senai-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sec-title::before {
+  content: '';
+  width: 5px;
+  height: 18px;
+  background: var(--senai-orange);
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* ==================== GUARANTEES GRID ==================== */
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+.trust-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-top: 3px solid var(--senai-blue);
+  border-radius: 10px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.trust-card.accent { border-top-color: var(--senai-orange); }
+.trust-card.ok     { border-top-color: var(--ok); }
+.trust-card.danger { border-top-color: var(--danger); }
+
+.trust-icon { font-size: 20px; }
+.trust-title { font-weight: 800; font-size: calc(13.5px * var(--text-scale)); color: var(--senai-dark); }
+.trust-desc  { font-size: calc(12px * var(--text-scale)); color: var(--text-muted); line-height: 1.4; }
+
+/* ==================== INTERACTIVE 6-PHASE PIPELINE ==================== */
+.pipeline-box {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.phase-btn {
+  background: #F4F7FC;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 9px;
+  padding: 10px 8px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phase-btn:hover { border-color: var(--senai-blue); transform: translateY(-1px); }
+.phase-btn.active {
+  background: linear-gradient(180deg, var(--senai-dark) 0%, var(--senai-blue) 100%);
+  color: #fff;
+  border-color: var(--senai-orange);
+  box-shadow: 0 6px 18px rgba(0,70,139,0.28);
+}
+
+.phase-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--senai-orange);
+  text-transform: uppercase;
+}
+.phase-btn.active .phase-num { color: #FDBA74; }
+
+.phase-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.phase-tag {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.phase-btn.active .phase-tag { color: #BAE6FD; }
+
+/* Detail inspector for selected phase */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+  background: #F8FAFD;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.detail-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: calc(12.5px * var(--text-scale));
+  line-height: 1.45;
+}
+
+.code-panel {
+  background: var(--senai-deeper);
+  color: #E2E8F0;
+  border-radius: 9px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--senai-orange);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.code-panel-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #38BDF8;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.code-panel pre {
+  margin: 0;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  color: #E2E8F0;
+}
+
+/* ==================== PERMISSION SIMULATOR ==================== */
+.perm-demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-blue   { background: var(--senai-blue); color: #fff; }
+.btn-orange { background: var(--senai-orange); color: #fff; }
+.btn-ok     { background: var(--ok); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-ghost  { background: #E8EEF7; color: var(--text-main); border: 1px solid var(--border-soft); }
+
+.perm-result {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-left: 4px solid transparent;
+}
+.perm-result.ok     { background: var(--ok-bg); color: #166534; border-color: var(--ok); }
+.perm-result.danger { background: var(--danger-bg); color: #991B1B; border-color: var(--danger); }
+
+/* ==================== AUDIT MATRIX TABLE ==================== */
+.audit-table-wrap {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+table.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(12.5px * var(--text-scale));
+}
+
+table.audit-table th {
+  background: var(--senai-dark);
+  color: #fff;
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 700;
+}
+
+table.audit-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+table.audit-table tr:last-child td { border-bottom: none; }
+table.audit-table tr:nth-child(even) td { background: #F8FAFD; }
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pill-read  { background: var(--info-bg); color: #0369A1; }
+.pill-write { background: var(--ok-bg); color: #166534; }
+.pill-never { background: var(--danger-bg); color: #991B1B; }
+
+/* ==================== FILE ARCHITECTURE CARDS ==================== */
+.arch-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.arch-file {
+  font-family: Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--senai-blue);
+}
+
+.arch-role {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ==================== FOOTER ==================== */
+.sheet-footer {
+  background: #EAF0F8;
+  border-top: 1px solid var(--border-soft);
+  padding: 10px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sheet-footer strong { color: var(--senai-dark); }
+
+@media (max-width: 1080px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .pipeline-grid { grid-template-columns: repeat(3, 1fr); }
+  .detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .grid-4, .grid-3, .grid-2, .pipeline-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body class="mode-auto">
+
+  <!-- TOPBAR SENAI (PERFIL PROF. EPAMINONDAS) -->
+  <header id="topbar">
+    <div class="tb-brand">
+      <span class="senai-pill">SENAI</span>
+      <span class="tb-title">Transparência do Processo Interno — App Automatizador PAGE</span>
+    </div>
+    <div class="tb-group">
+      <button class="tb-btn active" data-mode="auto">Auto</button>
+      <button class="tb-btn tb-hide-sm" data-mode="projector">16:9</button>
+      <button class="tb-btn" data-mode="smartphone">Celular</button>
+      <button class="tb-btn tb-hide-sm" data-mode="doc">A4</button>
+      <span class="tb-divider tb-hide-sm"></span>
+      <button id="btn-font-dec" class="tb-btn tb-hide-sm">A-</button>
+      <button id="btn-font-inc" class="tb-btn tb-hide-sm">A+</button>
+      <span class="tb-divider"></span>
+      <button id="btn-tour" class="tb-btn primary">▶ Percorrer Fases</button>
+      <button id="btn-fs" class="tb-btn tb-hide-sm" title="Tela Cheia">⛶</button>
+    </div>
+  </header>
+
+  <div id="stage-wrap">
+    <div id="sheet">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="badge-orange">Transparência &amp; Auditoria</span>
+            <span>SENAI-SP • App Automatizador PAGE (100% Offline)</span>
+          </div>
+          <h1>Como o App Automatizador PAGE Funciona por Dentro</h1>
+          <p>
+            Documentação visual e interativa de cada etapa executada internamente no navegador do docente:
+            leitura da planilha, verificação de permissão <strong>Leciono</strong>, confirmação humana, preenchimento seguro e parada de emergência.
+          </p>
+        </div>
+        <button id="btn-tour-2" class="btn btn-orange">▶ Animar Fluxo das 6 Fases</button>
+      </section>
+
+      <div class="content">
+
+        <!-- 1. PILARES DE SEGURANÇA E TRANSPARÊNCIA -->
+        <section>
+          <div class="sec-head">
+            <h2 class="sec-title">1. Garantias de Segurança e Privacidade</h2>
+          </div>
+          <div class="grid-4">
+            <div class="trust-card ok">
+              <div class="trust-icon">🔒</div>
+              <div class="trust-title">100% Local no Navegador</div>
+              <div class="trust-desc">Todo processamento de planilhas (.xlsx, .csv, .json) ocorre na memória local do navegador. Nenhum dado é enviado à internet ou servidores externos.</div>
+            </div>
+            <div class="trust-card">
+              <div class="trust-icon">🪪</div>
+              <div class="trust-title">Zero Acesso a Senhas</div>
+              <div class="trust-desc">O App não solicita, não lê e não armazena credenciais. Ele utiliza exclusivamente a sessão já autenticada pelo docente no PAGE.</div>
+            </div>
+            <div class="trust-card accent">
+              <div class="trust-icon">🛡️</div>
+              <div class="trust-title">Respeito às Permissões</div>
+              <div class="trust-desc">Valida automaticamente se a UC está marcada como <strong>Leciono</strong>. Em UCs de <strong>Consulta</strong>, o botão Iniciar permanece bloqueado.</div>
+            </div>
+            <div class="trust-card danger">
+              <div class="trust-icon">🛑</div>
+              <div class="trust-title">Controle Humano Total</div>
+              <div class="trust-desc">Exige confirmação explícita antes de começar e oferece botão <strong>PARAR EMERGÊNCIA</strong> + tecla <strong>ESC</strong> com cancelamento imediato.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. FLUXO INTERATIVO EM 6 FASES -->
+        <section>
+          <div class="sec-head">
+            <h2 class="sec-title">2. Fluxo Interno Passo a Passo (Clique em qualquer fase para inspecionar)</h2>
+            <span style="font-size:12px;color:var(--text-muted);">6 etapas transparentes do início ao fim</span>
+          </div>
+
+          <div class="pipeline-box">
+            <div class="pipeline-grid" id="pipeline-steps">
+              <button class="phase-btn active" data-phase="0">
+                <span class="phase-num">Fase 1</span>
+                <span class="phase-name">Importar Planilha</span>
+                <span class="phase-tag">.xlsx / .csv / .json</span>
+              </button>
+              <button class="phase-btn" data-phase="1">
+                <span class="phase-num">Fase 2</span>
+                <span class="phase-name">Ler Turma e UC</span>
+                <span class="phase-tag">Seletores do PAGE</span>
+              </button>
+              <button class="phase-btn" data-phase="2">
+                <span class="phase-num">Fase 3</span>
+                <span class="phase-name">Validar "Leciono"</span>
+                <span class="phase-tag">Checagem de acesso</span>
+              </button>
+              <button class="phase-btn" data-phase="3">
+                <span class="phase-num">Fase 4</span>
+                <span class="phase-name">Confirmar Início</span>
+                <span class="phase-tag">Autorização humana</span>
+              </button>
+              <button class="phase-btn" data-phase="4">
+                <span class="phase-num">Fase 5</span>
+                <span class="phase-name">Cadastrar em Lote</span>
+                <span class="phase-tag">Antiduplicidade</span>
+              </button>
+              <button class="phase-btn" data-phase="5">
+                <span class="phase-num">Fase 6</span>
+                <span class="phase-name">Parada &amp; Log</span>
+                <span class="phase-tag">Emergência / ESC</span>
+              </button>
+            </div>
+
+            <div class="detail-grid">
+              <div>
+                <div style="font-size:11.5px;font-weight:800;color:var(--senai-orange);text-transform:uppercase;" id="d-eyebrow"></div>
+                <h3 style="margin:3px 0 6px;font-size:16px;color:var(--senai-dark);" id="d-title"></h3>
+                <p style="margin:0;font-size:12.5px;color:var(--text-muted);line-height:1.45;" id="d-summary"></p>
+                <ul class="detail-list" id="d-bullets"></ul>
+
+                <!-- Teste interativo visível na Fase 3 -->
+                <div id="perm-tester" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft);">
+                  <div style="font-size:12px;font-weight:700;color:var(--senai-dark);">Simular verificação de permissão:</div>
+                  <div class="perm-demo-bar">
+                    <button class="btn btn-ok" id="sim-perm-ok">Testar UC "Leciono" (UC08)</button>
+                    <button class="btn btn-danger" id="sim-perm-no">Testar UC "Consulta" (UC06)</button>
+                  </div>
+                  <div id="sim-perm-out" class="perm-result ok">
+                    ✅ LIBERADO (Leciono): Botão "+ Novo critério nesta capacidade" confirmado. Botão Iniciar habilitado.
+                  </div>
+                </div>
+              </div>
+
+              <div class="code-panel">
+                <div class="code-panel-title" id="d-code-title">O que acontece internamente</div>
+                <pre id="d-code"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. MATRIZ DE AUDITORIA: LÊ vs ALTERA vs NUNCA FAZ -->
+        <section>
+          <div class="sec-head">
+            <h2 class="sec-title">3. Matriz de Transparência: O que o App Lê, Altera e Nunca Faz</h2>
+          </div>
+          <div class="audit-table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th style="width:140px;">Tipo de Ação</th>
+                  <th style="width:240px;">Elemento / Alvo</th>
+                  <th>Finalidade exata no processo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="pill pill-read">SOMENTE LEITURA</span></td>
+                  <td><code>#filtroTurma</code> e <code>#filtroComponente</code></td>
+                  <td>Lê os nomes das turmas, das UCs disponíveis e o selo <strong>Leciono</strong> / <strong>Consulta</strong> para exibir no App.</td>
+                </tr>
+                <tr>
+                  <td><span class="pill pill-read">SOMENTE LEITURA</span></td>
+                  <td><code>main aside button</code> e textos em <code>main</code></td>
+                  <td>Identifica as capacidades pré-cadastradas na UC e verifica se cada critério já existe antes de criar (evita duplicatas).</td>
+                </tr>
+                <tr>
+                  <td><span class="pill pill-read">SOMENTE LEITURA</span></td>
+                  <td>Planilha local (<code>.xlsx</code>, <code>.csv</code>, <code>.json</code>)</td>
+                  <td>Lê os dados em memória local do navegador via <code>DecompressionStream</code> e <code>DOMParser</code>, sem upload externo.</td>
+                </tr>
+                <tr>
+                  <td><span class="pill pill-write">PREENCHIMENTO</span></td>
+                  <td><code>main form textarea</code> (5 campos)</td>
+                  <td>Preenche exclusivamente os 5 campos do formulário <em>Novo critério</em> (Critério + Níveis 1 a 4) e clica em <strong>Criar critério</strong> após confirmação humana.</td>
+                </tr>
+                <tr>
+                  <td><span class="pill pill-never">NUNCA FAZ</span></td>
+                  <td>Excluir ou editar critérios existentes</td>
+                  <td>O App <strong>nunca</strong> clica em <em>Excluir critério</em> nem sobrescreve critérios já salvos; apenas adiciona critérios novos.</td>
+                </tr>
+                <tr>
+                  <td><span class="pill pill-never">NUNCA FAZ</span></td>
+                  <td>Acesso a notas de alunos, login ou rede externa</td>
+                  <td>Não acessa tela de notas, não lê senhas, não faz chamadas <code>fetch()</code> externas e não envia dados fora de <code>10.87.169.242:8083</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. ARQUITETURA DOS ARQUIVOS -->
+        <section>
+          <div class="sec-head">
+            <h2 class="sec-title">4. Arquitetura Aberta dos Arquivos do App</h2>
+          </div>
+          <div class="grid-3">
+            <div class="arch-card">
+              <div class="arch-file">xlsx_parser.js</div>
+              <div class="arch-role">Descompacta e lê planilhas Excel (<code>.xlsx</code>), <code>.csv</code> e <code>.json</code> 100% offline usando APIs nativas do navegador.</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-file">data_default.js</div>
+              <div class="arch-role">Base padrão embutida com as 12 Unidades Curriculares (125 capacidades, 375 critérios e 1.500 descritivos no Pretérito Perfeito).</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-file">content.js</div>
+              <div class="arch-role">Motor de interação com o PAGE: lê Turma/UC, valida <strong>Leciono</strong>, abre o modal de confirmação, preenche os 5 campos e escuta <strong>ESC / Emergência</strong>.</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-file">panel.css</div>
+              <div class="arch-role">Estilização isolada (prefixo <code>.pauto-*</code>) no padrão visual SENAI para não interferir no layout original do PAGE.</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-file">manifest.json + background.js</div>
+              <div class="arch-role">Permite instalar o App como extensão fixa no Chrome/Edge com permissão restrita apenas a <code>http://10.87.169.242:8083/*</code>.</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-file">app_navegador_page.js</div>
+              <div class="arch-role">Versão empacotada em arquivo único para rodar direto no Console (F12) em computadores sem permissão para instalar extensões.</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RODAPÉ OFICIAL -->
+      <footer class="sheet-footer">
+        <span><strong>SENAI-SP</strong> • Transparência do App Automatizador PAGE • 100% Auditável e Offline</span>
+        <span>Elaboração: <strong>Prof. Epaminondas Aparecido da Silva</strong></span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const PHASES = [
+      {
+        eyebrow: 'Fase 1 de 6 — Entrada de Dados Local',
+        title: 'Importação da Planilha de Critérios (100% Offline)',
+        summary: 'O docente pode usar as 12 UCs já embutidas ou importar qualquer arquivo .xlsx (Excel), .csv ou .json direto do seu computador.',
+        bullets: [
+          'Se for .xlsx, o módulo xlsx_parser.js abre o arquivo ZIP localmente via DecompressionStream("deflate-raw").',
+          'Identifica automaticamente as colunas: Critério (Capacidade), Subcritério e os 4 níveis (Não Satisfatório, Apoiado, Parcialmente Autônomo e Autônomo).',
+          'Ignora abas de resumo e agrupa os critérios por Unidade Curricular e Capacidade na memória do navegador.'
+        ],
+        codeTitle: 'Fluxo interno — xlsx_parser.js',
+        code: `Arquivo selecionado (.xlsx / .csv / .json)
+  └─► unzipXlsx(arrayBuffer)      // 100% local (sem servidor)
+  └─► extractSheetRows(sheetXml)  // lê células e textos
+  └─► detecta cabeçalhos dos 4 níveis
+  └─► gera estrutura em memória:
+      [{ codigo: "UC08", criterios: [
+          { criterio: "Interpretar diagramas...",
+            subcriterios: [{ subcriterio, niveis: { 1..4 } }] }
+      ]}]`
+      },
+      {
+        eyebrow: 'Fase 2 de 6 — Sincronização com o PAGE',
+        title: 'Leitura das Turmas e Unidades Curriculares',
+        summary: 'Ao abrir o App na tela /criterios, ele consulta os filtros já carregados pelo PAGE para oferecer os mesmos nomes de Turma e UC.',
+        bullets: [
+          'Lê todas as opções disponíveis em <select id="filtroTurma">.',
+          'Consulta o dropdown <button id="filtroComponente"> para listar todas as UCs e identificar o selo Leciono ou Consulta de cada uma.',
+          'Associa automaticamente a UC escolhida no PAGE à UC correspondente na planilha por similaridade de texto.'
+        ],
+        codeTitle: 'Seletores lidos em /criterios',
+        code: `// 1. Turmas disponíveis na conta do docente
+const turmas = document.querySelector('#filtroTurma').options;
+
+// 2. Unidades Curriculares e selo de permissão
+const compBtn = document.querySelector('#filtroComponente');
+// Lê itens de [role="listbox"]:
+//   "INPLE_Instalação de Placas Eletrônicas" -> ✅ Leciono
+//   "ISEP_Instalação de Sistemas Prediais"   -> 🔒 Consulta`
+      },
+      {
+        eyebrow: 'Fase 3 de 6 — Trava de Segurança',
+        title: 'Verificação Automática se Você Leciona a Turma/UC',
+        summary: 'Antes de liberar o botão Iniciar, o App realiza uma checagem tripla para garantir que o docente tem permissão de edição naquela turma e UC.',
+        bullets: [
+          'Verifica se a UC selecionada possui o selo "Leciono" no dropdown do PAGE.',
+          'Confirma a ausência da mensagem de bloqueio ("Você não leciona esse componente nessa turma").',
+          'Confirma a existência real do botão "+ Novo critério nesta capacidade". Se falhar, o botão Iniciar fica desabilitado.'
+        ],
+        codeTitle: 'Regra de validação (verifyTeachingPermission)',
+        code: `SE texto_pagina contém "voce nao leciona esse componente"
+   OU componente.selo !== "Leciono":
+     ► Exibe alerta vermelho: ⛔ MODO CONSULTA
+     ► Mantém botão Iniciar DESABILITADO
+SENÃO SE botão "+ Novo critério nesta capacidade" visível:
+     ► Exibe selo verde: ✅ LIBERADO (Leciono)
+     ► Habilita botão "▶ Iniciar Trabalhos"`,
+        showPermTester: true
+      },
+      {
+        eyebrow: 'Fase 4 de 6 — Autorização Explícita',
+        title: 'Modal de Confirmação Antes de Começar os Trabalhos',
+        summary: 'Nenhuma escrita acontece automaticamente ao clicar em Iniciar: o App abre uma janela de resumo detalhado pedindo aprovação do docente.',
+        bullets: [
+          'Exibe Turma selecionada, UC no PAGE, status ✅ Leciono, UC da planilha e quantidade exata de critérios.',
+          'Mostra se o modo "Pular já cadastrados" e/ou "Testar só 1 critério" estão ativos.',
+          'Somente após clicar em "✅ Confirmar e Iniciar" o loop de cadastro começa.'
+        ],
+        codeTitle: 'Resumo exibido na confirmação',
+        code: `┌──────────────────────────────────────────────┐
+│ ⚠ Confirmar início dos trabalhos no PAGE     │
+├──────────────────────────────────────────────┤
+│ Turma:        ELE-M3B — 2025                 │
+│ UC no PAGE:   INPLE_Instalação de Placas...  │
+│ Permissão:    ✅ Leciono (Liberado)          │
+│ Critérios:    9 capacidades · 27 critérios   │
+│ Duplicados:   Pular já cadastrados (Sim)     │
+├──────────────────────────────────────────────┤
+│          [ Cancelar ]  [ ✅ Confirmar ]      │
+└──────────────────────────────────────────────┘`
+      },
+      {
+        eyebrow: 'Fase 5 de 6 — Execução Controlada',
+        title: 'Cadastro em Lote com Proteção Antiduplicidade',
+        summary: 'Para cada capacidade da UC, o App executa exatamente os mesmos passos manuais que o docente faria, de forma cadenciada e verificável.',
+        bullets: [
+          'Encontra o botão da capacidade em main aside button por similaridade normalizada (sem acentos/numeração).',
+          'Verifica se o texto do critério já aparece na tela; se já existir, pula automaticamente (↷ Pulado).',
+          'Clica em "+ Novo critério nesta capacidade", preenche os 5 <textarea> em main form com evento nativo "input", clica em "Criar critério" e aguarda o salvamento.'
+        ],
+        codeTitle: 'Ciclo por critério (content.js)',
+        code: `PARA CADA capacidade EM uc.criterios:
+  1. Clicar na capacidade (main aside button)
+  2. PARA CADA subcriterio EM capacidade.subcriterios:
+       SE emergencyStop === true -> INTERROMPER
+       SE skipDup && jaExisteNaTela(sub) -> PULAR
+       Clicar em "+ Novo critério nesta capacidade"
+       Preencher main form textarea[0..4] (Critério + 4 níveis)
+       Clicar em "Criar critério"
+       Aguardar fechamento do formulário + delay (700 ms)
+       Registrar "✔ Criado" no log e atualizar barra`
+      },
+      {
+        eyebrow: 'Fase 6 de 6 — Emergência e Rastreabilidade',
+        title: 'Botão PARAR EMERGÊNCIA (ESC) e Log em Tempo Real',
+        summary: 'O docente acompanha cada ação em tempo real e pode interromper tudo instantaneamente caso perceba qualquer divergência.',
+        bullets: [
+          'O botão vermelho "🛑 PARAR EMERGÊNCIA" e a tecla ESC definem imediatamente state.emergencyStop = true.',
+          'Qualquer espera (waitFor) ou digitação em andamento é abortada no mesmo milissegundo.',
+          'Se houver um formulário aberto no PAGE, o App aciona "Cancelar" automaticamente para não deixar dados pela metade e exibe o balanço final no log.'
+        ],
+        codeTitle: 'Rotina de emergência (triggerEmergencyStop)',
+        code: `function triggerEmergencyStop() {
+  state.emergencyStop = true;   // interrompe o loop na hora
+  state.paused = false;
+
+  // Fecha formulário aberto sem salvar
+  const btnCancel = findButtonByText('cancelar', mainForm);
+  if (btnCancel) btnCancel.click();
+
+  log('🛑 Operação interrompida imediatamente.');
+}`
+      }
+    ];
+
+    let activePhase = 0;
+    let textScale = 1;
+    let tourTimer = null;
+
+    function renderPhase(idx) {
+      activePhase = idx;
+      const p = PHASES[idx];
+      document.querySelectorAll('.phase-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.getElementById('d-eyebrow').textContent = p.eyebrow;
+      document.getElementById('d-title').textContent = p.title;
+      document.getElementById('d-summary').textContent = p.summary;
+      document.getElementById('d-code-title').textContent = p.codeTitle;
+      document.getElementById('d-code').textContent = p.code;
+
+      const ul = document.getElementById('d-bullets');
+      ul.innerHTML = '';
+      p.bullets.forEach((txt) => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        ul.appendChild(li);
+      });
+
+      document.getElementById('perm-tester').style.display = p.showPermTester ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('.phase-btn').forEach((btn) => {
+      btn.onclick = () => {
+        if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+        renderPhase(Number(btn.dataset.phase));
+      };
+    });
+
+    document.getElementById('sim-perm-ok').onclick = () => {
+      const out = document.getElementById('sim-perm-out');
+      out.className = 'perm-result ok';
+      out.textContent = '✅ LIBERADO (Leciono): UC08 com selo "Leciono" e botão "+ Novo critério nesta capacidade" confirmado. Botão Iniciar habilitado.';
+    };
+
+    document.getElementById('sim-perm-no').onclick = () => {
+      const out = document.getElementById('sim-perm-out');
+      out.className = 'perm-result danger';
+      out.textContent = '⛔ MODO CONSULTA: UC06 marcada como "Consulta" ("Você não leciona esse componente nessa turma"). Botão Iniciar BLOQUEADO.';
+    };
+
+    function startTour() {
+      if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+      let step = 0;
+      renderPhase(0);
+      tourTimer = setInterval(() => {
+        step++;
+        if (step >= PHASES.length) {
+          clearInterval(tourTimer);
+          tourTimer = null;
+          return;
+        }
+        renderPhase(step);
+      }, 2800);
+    }
+
+    document.getElementById('btn-tour').onclick = startTour;
+    document.getElementById('btn-tour-2').onclick = startTour;
+
+    // Controles do perfil SENAI
+    document.querySelectorAll('#topbar [data-mode]').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#topbar [data-mode]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.className = 'mode-' + btn.dataset.mode;
+      };
+    });
+
+    document.getElementById('btn-font-dec').onclick = () => {
+      textScale = Math.max(0.85, +(textScale - 0.08).toFixed(2));
+      document.documentElement.style.setProperty('--text-scale', textScale);
+    };
+    document.getElementById('btn-font-inc').onclick = () => {
+      textScale = Math.min(1.3, +(textScale + 0.08).toFixed(2));
+      document.documentElement.style.setProperty('--text-scale', textScale);
+    };
+    document.getElementById('btn-fs').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    renderPhase(0);
+  </script>
+</body>
+</html>
