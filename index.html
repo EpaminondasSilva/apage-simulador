@@ -387,6 +387,7 @@
       <button class="tb-btn primary" id="btnAutoPlay">▶ Guiado</button>
       <button class="tb-btn tb-hide-sm" id="btnPrint" title="Imprimir / Salvar PDF">🖨️ PDF</button>
       <button class="tb-btn tb-hide-sm" id="btnFullscreen" title="Tela cheia">⛶</button>
+      <a class="tb-btn tb-hide-sm" href="qrcode.html" target="_blank" title="QR Codes Oficiais">📱 QR</a>
       <a class="tb-btn tb-hide-sm" href="transparencia.html" target="_blank">🔎</a>
       <a class="tb-btn tb-hide-sm" href="privacidade.html" target="_blank">🛡️</a>
     </div>
@@ -581,11 +582,11 @@
         <span class="badge b-green">Chrome & Microsoft Edge</span>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-3">
         <div class="card">
           <h3>🛒 Opção 1 — Pela Chrome Web Store (Recomendado)</h3>
           <ol style="padding-left:18px;margin:8px 0;">
-            <li>Abra o link oficial da extensão na <strong>Chrome Web Store</strong>.</li>
+            <li>Abra o link oficial da extensão na <strong>Chrome Web Store</strong> (ou aponte a câmera para o QR Code ao lado).</li>
             <li>Clique em <strong>Usar no Chrome</strong> (ou <strong>Obter</strong> no Edge).</li>
             <li>Clique no ícone de quebra-cabeça 🧩 no canto superior direito e <strong>fixe o ícone ⚡ APAGE</strong>.</li>
             <li>As atualizações futuras chegam automaticamente!</li>
@@ -599,6 +600,12 @@
             <li>Ative o <strong>Modo do desenvolvedor</strong> (canto superior direito).</li>
             <li>Clique em <strong>Carregar sem compactação</strong> e selecione a pasta <code>extensao-apage</code>.</li>
           </ol>
+        </div>
+        <div class="card" style="text-align:center;border-top:4px solid var(--accent);">
+          <h3>📱 QR Code da Extensão</h3>
+          <img src="qrcode_extensao_apage.png" alt="QR Code Extensão APAGE" style="width:170px;height:170px;border:1px solid var(--border);border-radius:8px;padding:6px;background:#fff;margin:6px auto;display:block;" />
+          <div class="muted" style="font-size:11.5px;margin-bottom:8px;">Aponte a câmera para abrir na Chrome Web Store</div>
+          <a class="btn btn-sm btn-outline" href="cartao_qrcode_extensao_apage.png" download>⬇ Baixar Cartão QR</a>
         </div>
       </div>
 
@@ -798,15 +805,20 @@
         </div>
       </div>
 
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-        <div>
-          <h3 style="margin:0;">Links Oficiais do Ecossistema APAGE</h3>
-          <div class="muted">Compartilhe este simulador com outros docentes para facilitar o treinamento.</div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div style="flex:1;min-width:260px;">
+          <h3 style="margin:0 0 4px;">Links Oficiais do Ecossistema APAGE</h3>
+          <div class="muted" style="margin-bottom:12px;">Compartilhe este simulador ou projete o QR Code para facilitar a instalação pelos docentes.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-accent" href="https://chromewebstore.google.com/detail/fdgbligojicgcckpjdjinbjggnoogglg" target="_blank">🛒 Abrir na Chrome Web Store</a>
+            <a class="btn btn-primary" href="qrcode.html" target="_blank">📱 Abrir Página de QR Codes</a>
+            <a class="btn btn-outline" href="transparencia.html" target="_blank">🔎 Transparência</a>
+            <a class="btn btn-outline" href="privacidade.html" target="_blank">🛡️ Privacidade</a>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-accent" href="https://chromewebstore.google.com/detail/fdgbligojicgcckpjdjinbjggnoogglg" target="_blank">🛒 Abrir na Chrome Web Store</a>
-          <a class="btn btn-primary" href="transparencia.html" target="_blank">🔎 Ver Transparência Interna</a>
-          <a class="btn btn-outline" href="privacidade.html" target="_blank">🛡️ Política de Privacidade</a>
+        <div style="text-align:center;background:#fafcff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;">
+          <img src="qrcode_extensao_apage.png" alt="QR Code Extensão APAGE" style="width:130px;height:130px;display:block;margin:0 auto 4px;" />
+          <span class="muted" style="font-size:11px;font-weight:700;">Instalar APAGE</span>
         </div>
       </div>
     </section>
