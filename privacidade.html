@@ -3,35 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Política de Privacidade — Extensão APAGE</title>
+  <title>Política de Privacidade — APAGE | Prof. Epaminondas Aparecido da Silva</title>
+  <meta name="author" content="Prof. Epaminondas Aparecido da Silva" />
   <style>
-    body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; color: #142238; line-height: 1.65; }
-    h1 { color: #002855; border-bottom: 3px solid #F26522; padding-bottom: 8px; }
-    h2 { color: #003D7A; margin-top: 26px; }
-    .box { background: #F3F6FA; border-left: 4px solid #002855; padding: 14px 18px; border-radius: 6px; }
+    :root {
+      --navy: #002855;
+      --navy-deeper: #071933;
+      --navy-2: #00468B;
+      --accent: #F26522;
+      --red: #E53935;
+      --bg: #F5F7FB;
+      --border: #D7E0EE;
+      --text: #142238;
+      --muted: #4A5B74;
+      --text-scale: 1;
+      --topbar-h: 54px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at center, #13284A 0%, #091324 100%);
+      color: var(--text); line-height: 1.65;
+    }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; min-height: var(--topbar-h);
+      background: linear-gradient(90deg, var(--navy-deeper) 0%, var(--navy) 60%, var(--navy-2) 100%);
+      color: #fff; padding: 6px 14px; border-bottom: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; z-index: 1000; box-shadow: 0 3px 14px rgba(0,0,0,.38);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-circle {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.22);
+    }
+    .brand h1 { margin: 0; font-size: 14.5px; }
+    .brand p { margin: 0; font-size: 11px; color: #c7d9ee; }
+    .top-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .tb-divider { width: 1px; height: 22px; background: rgba(255,255,255,.22); margin: 0 3px; }
+    .tb-btn {
+      background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.22);
+      border-radius: 6px; padding: 5px 8px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .tb-btn:hover { background: rgba(255,255,255,.24); }
+    .tb-btn.active { background: var(--accent); border-color: #ff8c52; }
+
+    #stage-wrap { margin-top: var(--topbar-h); padding: 20px 18px 34px; display: flex; justify-content: center; }
+    #sim-sheet {
+      width: 100%; max-width: 960px; background: #fff; border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5); padding: 28px 34px;
+      font-size: calc(14px * var(--text-scale));
+    }
+    body.mode-projector #sim-sheet { max-width: 1240px; }
+    body.mode-smartphone { background: var(--bg); }
+    body.mode-smartphone #stage-wrap { margin-top: 96px; padding: 8px; }
+    body.mode-smartphone #sim-sheet { max-width: 440px; padding: 16px; }
+    body.mode-doc { background: #E5EAF2; }
+    body.mode-doc #sim-sheet { max-width: 860px; box-shadow: 0 8px 24px rgba(0,40,85,.12); }
+
+    h2.doc-title { color: var(--navy); border-bottom: 3px solid var(--accent); padding-bottom: 8px; margin-top: 0; }
+    h3 { color: var(--navy-2); margin-top: 22px; }
+    .box { background: #F3F6FA; border-left: 4px solid var(--navy); padding: 14px 18px; border-radius: 6px; }
+    footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media print {
+      .topbar { display: none !important; }
+      html, body { background: #fff !important; }
+      #stage-wrap { margin: 0; padding: 0; }
+      #sim-sheet { box-shadow: none; max-width: 100%; padding: 0; }
+    }
   </style>
 </head>
 <body>
-  <h1>Política de Privacidade — APAGE (Automatizador PAGE)</h1>
-  <p><strong>Última atualização:</strong> Dezembro de 2026</p>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-circle">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff"><path d="M13 2L4.5 13.5h5.8L9.2 22l9.8-12h-6L13 2z"/></svg>
+      </div>
+      <div>
+        <h1>APAGE – Política de Privacidade</h1>
+        <p>Prof. Epaminondas Aparecido da Silva</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="tb-btn active" data-mode="auto">🖥️ Auto</button>
+      <button class="tb-btn" data-mode="projector">📽️ 16:9</button>
+      <button class="tb-btn" data-mode="smartphone">📱 Celular</button>
+      <button class="tb-btn" data-mode="doc">📄 Doc A4</button>
+      <span class="tb-divider"></span>
+      <button class="tb-btn" id="btnFontMinus">A-</button>
+      <button class="tb-btn" id="btnFontReset">100%</button>
+      <button class="tb-btn" id="btnFontPlus">A+</button>
+      <span class="tb-divider"></span>
+      <button class="tb-btn" onclick="window.print()">🖨️ PDF</button>
+      <a class="tb-btn" href="index.html">⚡ Simulador</a>
+      <a class="tb-btn" href="transparencia.html">🔎 Transparência</a>
+    </div>
+  </header>
 
-  <div class="box">
-    A extensão <strong>APAGE – Automatizador PAGE</strong> opera <strong>100% localmente no navegador do usuário</strong>. Não coletamos, armazenamos em nuvem, vendemos ou compartilhamos quaisquer dados pessoais, credenciais ou arquivos acadêmicos.
+  <div id="stage-wrap">
+    <main id="sim-sheet">
+      <h2 class="doc-title">Política de Privacidade — APAGE – Automatizador PAGE</h2>
+      <p><strong>Última atualização:</strong> Dezembro de 2026</p>
+
+      <div class="box">
+        A extensão <strong>APAGE – Automatizador PAGE</strong> opera <strong>100% localmente no navegador do usuário</strong>. Não coletamos, armazenamos em nuvem, vendemos ou compartilhamos quaisquer dados pessoais, credenciais ou arquivos acadêmicos.
+      </div>
+
+      <h3>1. Dados Processados Localmente</h3>
+      <p>As planilhas importadas (<code>.xlsx</code>, <code>.csv</code> ou <code>.json</code>) e os projetos criados no App Coletor integrado são processados exclusivamente na memória e no armazenamento local (<code>localStorage</code>) do navegador do próprio docente, permanecendo sob seu controle total.</p>
+
+      <h3>2. Permissões Utilizadas</h3>
+      <ul>
+        <li><strong>activeTab:</strong> usada apenas para exibir ou ocultar o painel do APAGE na aba ativa quando o usuário clica no ícone da extensão.</li>
+        <li><strong>Acesso ao host do sistema PAGE (<code>http://10.87.169.242:8083/*</code>):</strong> restrito exclusivamente ao portal interno PAGE para leitura de turmas/unidades abertas e preenchimento automatizado de formulários mediante confirmação explícita do usuário.</li>
+      </ul>
+
+      <h3>3. Compartilhamento com Terceiros</h3>
+      <p>A extensão não realiza requisições para servidores externos, não utiliza ferramentas de rastreamento ou analytics e não transmite informações a terceiros.</p>
+
+      <h3>4. Contato</h3>
+      <p>Em caso de dúvidas sobre esta política ou sobre o funcionamento da extensão APAGE, entre em contato com o responsável pela ferramenta na unidade escolar.</p>
+
+      <footer>
+        <span><strong>APAGE v2.7</strong> — Política de Privacidade</span>
+        <span>Autor: <strong>Prof. Epaminondas Aparecido da Silva</strong> • 100% Offline</span>
+      </footer>
+    </main>
   </div>
 
-  <h2>1. Dados Processados Localmente</h2>
-  <p>As planilhas importadas (<code>.xlsx</code>, <code>.csv</code> ou <code>.json</code>) e os projetos criados no App Coletor integrado são processados exclusivamente na memória e no armazenamento local (<code>localStorage</code>) do navegador do próprio docente, permanecendo sob seu controle total.</p>
-
-  <h2>2. Permissões Utilizadas</h2>
-  <ul>
-    <li><strong>activeTab:</strong> usada apenas para exibir ou ocultar o painel do APAGE na aba ativa quando o usuário clica no ícone da extensão.</li>
-    <li><strong>Acesso ao host do sistema PAGE (<code>http://10.87.169.242:8083/*</code>):</strong> restrito exclusivamente ao portal interno PAGE para leitura de turmas/unidades abertas e preenchimento automatizado de formulários mediante confirmação explícita do usuário.</li>
-  </ul>
-
-  <h2>3. Compartilhamento com Terceiros</h2>
-  <p>A extensão não realiza requisições para servidores externos, não utiliza ferramentas de rastreamento ou analytics e não transmite informações a terceiros.</p>
-
-  <h2>4. Contato</h2>
-  <p>Em caso de dúvidas sobre esta política ou sobre o funcionamento da extensão APAGE, entre em contato com a equipe docente responsável pela ferramenta na unidade escolar.</p>
+  <script>
+    let textScale = 1;
+    function applyMode(m) {
+      document.body.classList.remove('mode-auto','mode-projector','mode-smartphone','mode-doc');
+      document.body.classList.add('mode-' + m);
+      document.querySelectorAll('.tb-btn[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    }
+    document.querySelectorAll('.tb-btn[data-mode]').forEach(b => b.addEventListener('click', () => applyMode(b.dataset.mode)));
+    function applyScale(s) {
+      textScale = Math.max(0.8, Math.min(1.35, Number(s.toFixed(2))));
+      document.documentElement.style.setProperty('--text-scale', String(textScale));
+      document.getElementById('btnFontReset').textContent = Math.round(textScale * 100) + '%';
+    }
+    document.getElementById('btnFontMinus').addEventListener('click', () => applyScale(textScale - 0.1));
+    document.getElementById('btnFontReset').addEventListener('click', () => applyScale(1));
+    document.getElementById('btnFontPlus').addEventListener('click', () => applyScale(textScale + 0.1));
+  </script>
 </body>
 </html>
