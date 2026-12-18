@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Codes Oficiais — APAGE | Prof. Epaminondas Aparecido da Silva</title>
+  <meta name="author" content="Prof. Epaminondas Aparecido da Silva" />
+  <style>
+    :root {
+      --navy: #002855; --navy-deeper: #071933; --navy-2: #00468B;
+      --accent: #F26522; --red: #E53935; --bg: #F5F7FB;
+      --border: #D7E0EE; --text: #142238; --muted: #4A5B74;
+      --text-scale: 1; --topbar-h: 54px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at center, #13284A 0%, #091324 100%);
+      color: var(--text); line-height: 1.5;
+    }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; min-height: var(--topbar-h);
+      background: linear-gradient(90deg, var(--navy-deeper) 0%, var(--navy) 60%, var(--navy-2) 100%);
+      color: #fff; padding: 6px 14px; border-bottom: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; z-index: 1000; box-shadow: 0 3px 14px rgba(0,0,0,.38);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-circle {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.22);
+    }
+    .brand h1 { margin: 0; font-size: 14.5px; }
+    .brand p { margin: 0; font-size: 11px; color: #c7d9ee; }
+    .top-actions { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .tb-btn {
+      background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.22);
+      border-radius: 6px; padding: 5px 8px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .tb-btn:hover { background: rgba(255,255,255,.24); }
+    .tb-btn.active { background: var(--accent); border-color: #ff8c52; }
+
+    #stage-wrap { margin-top: var(--topbar-h); padding: 20px 18px 34px; display: flex; justify-content: center; }
+    #sim-sheet {
+      width: 100%; max-width: 1120px; background: var(--bg); border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5); padding: 24px 28px;
+      font-size: calc(14px * var(--text-scale));
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .qr-card {
+      background: #fff; border: 1px solid var(--border); border-top: 5px solid var(--accent);
+      border-radius: 12px; padding: 22px; text-align: center;
+      box-shadow: 0 4px 14px rgba(0,30,60,.06);
+    }
+    .qr-card.blue { border-top-color: var(--navy-2); }
+    .qr-card h2 { margin: 0 0 6px; color: var(--navy); font-size: 19px; }
+    .qr-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    .qr-card img { width: 290px; max-width: 100%; height: auto; border: 1px solid #e2eaf3; border-radius: 10px; padding: 8px; background: #fff; }
+    .url-pill {
+      display: block; margin: 12px auto 14px; padding: 8px 10px; background: #f2f6fb;
+      border: 1px solid var(--border); border-radius: 6px; font-family: Consolas, monospace;
+      font-size: 11.5px; color: var(--navy); word-break: break-all; text-decoration: none;
+    }
+    .dl-btn {
+      display: inline-block; background: var(--navy); color: #fff; padding: 8px 14px;
+      border-radius: 7px; font-weight: 700; font-size: 12.5px; text-decoration: none; margin: 3px;
+    }
+    .dl-btn.accent { background: var(--accent); }
+    footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media print { .topbar { display: none !important; } html, body { background: #fff !important; } #stage-wrap { margin: 0; padding: 0; } #sim-sheet { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-circle">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff"><path d="M13 2L4.5 13.5h5.8L9.2 22l9.8-12h-6L13 2z"/></svg>
+      </div>
+      <div>
+        <h1>APAGE – QR Codes Oficiais</h1>
+        <p>Prof. Epaminondas Aparecido da Silva</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="tb-btn" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      <a class="tb-btn" href="index.html">⚡ Simulador</a>
+      <a class="tb-btn" href="transparencia.html">🔎 Transparência</a>
+      <a class="tb-btn" href="privacidade.html">🛡️ Privacidade</a>
+    </div>
+  </header>
+
+  <div id="stage-wrap">
+    <main id="sim-sheet">
+      <div class="grid-2">
+        <div class="qr-card">
+          <h2>🛒 Extensão APAGE (Chrome Web Store)</h2>
+          <p>Aponte a câmera para instalar o APAGE no Chrome ou Edge</p>
+          <img src="qrcode_extensao_apage.png" alt="QR Code Extensão APAGE" />
+          <a class="url-pill" href="https://chromewebstore.google.com/detail/fdgbligojicgcckpjdjinbjggnoogglg" target="_blank">https://chromewebstore.google.com/detail/fdgbligojicgcckpjdjinbjggnoogglg</a>
+          <div>
+            <a class="dl-btn accent" href="cartao_qrcode_extensao_apage.png" download>⬇ Baixar Cartão Pronto (PNG)</a>
+            <a class="dl-btn" href="qrcode_extensao_apage.png" download>⬇ Somente QR (PNG)</a>
+          </div>
+        </div>
+
+        <div class="qr-card blue">
+          <h2>⚡ Simulador Interativo APAGE</h2>
+          <p>Aponte a câmera para testar o simulador e o guia completo</p>
+          <img src="qrcode_simulador_apage.png" alt="QR Code Simulador APAGE" />
+          <a class="url-pill" href="https://epaminondassilva.github.io/apage-simulador/" target="_blank">https://epaminondassilva.github.io/apage-simulador/</a>
+          <div>
+            <a class="dl-btn" href="qrcode_simulador_apage.png" download>⬇ Baixar QR Simulador (PNG)</a>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span><strong>APAGE v2.7</strong> — QR Codes de Divulgação</span>
+        <span>Autor: <strong>Prof. Epaminondas Aparecido da Silva</strong></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
